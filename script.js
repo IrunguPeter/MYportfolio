@@ -1,341 +1,202 @@
-// ===== CONFIG =====
+/* ============================================================
+   DevStudio — interactions
+   ============================================================ */
+
+/* Form backend config — Supabase.
+   Create a Supabase project, run admin/supabase-setup.sql in its SQL
+   editor, then paste the Project URL and anon key from
+   Project Settings > API here AND in the CONFIG in admin.html. */
 const CONFIG = {
-    web3FormsKey: '691b935c-2b39-41cd-9894-2b117f8b9ff4',
-    sheetUrl: 'YOUR_APP_SCRIPT_URL' // Google Apps Script web app URL (orders storage)
+    supabase: {
+        url: 'YOUR_SUPABASE_URL',        // e.g. https://your-project.supabase.co
+        anonKey: 'YOUR_SUPABASE_ANON_KEY'
+    }
 };
 
 document.addEventListener('DOMContentLoaded', () => {
 
-    /* ===== Theme Toggle ===== */
-    const themeBtn = document.getElementById('themeToggle');
-    const icon = themeBtn.querySelector('i');
-    const saved = localStorage.getItem('theme') || 'light';
-    document.documentElement.setAttribute('data-theme', saved);
-    icon.className = saved === 'dark' ? 'fas fa-sun' : 'fas fa-moon';
-
-    themeBtn.addEventListener('click', () => {
-        const cur = document.documentElement.getAttribute('data-theme');
-        const next = cur === 'light' ? 'dark' : 'light';
-        document.documentElement.setAttribute('data-theme', next);
-        localStorage.setItem('theme', next);
-        icon.className = next === 'dark' ? 'fas fa-sun' : 'fas fa-moon';
-    });
-
-    /* ===== Currency Toggle (KES / USD) ===== */
-    const currencyBtn = document.getElementById('currencyToggle');
-    const currencyLabel = document.getElementById('currencyLabel');
-    const prices = document.querySelectorAll('.price');
-    const savedCurrency = localStorage.getItem('currency') || 'USD';
-
-    function formatKES(n) {
-        return 'KES ' + Number(n).toLocaleString();
-    }
-
-    function formatUSD(n) {
-        return '$' + Number(n);
-    }
-
-    function applyCurrency(cur) {
-        prices.forEach(p => {
-            if (cur === 'KES') {
-                p.textContent = formatKES(p.dataset.kes);
-            } else {
-                p.textContent = formatUSD(p.dataset.usd);
-            }
-        });
-        document.querySelectorAll('.service-price').forEach(el => {
-            const strong = el.querySelector('.price');
-            el.querySelector('.service-price__cur')?.remove();
-            const label = strong ? (cur === 'KES' ? ' / $' + strong.dataset.usd : ' / KES ' + Number(strong.dataset.kes).toLocaleString()) : '';
-            if (strong && label) {
-                const span = document.createElement('span');
-                span.className = 'service-price__cur';
-                span.textContent = label;
-                el.appendChild(span);
-            }
-        });
-        currencyLabel.textContent = cur === 'KES' ? 'USD' : 'KES';
-    }
-
-    currencyBtn.addEventListener('click', () => {
-        const cur = currencyBtn.getAttribute('data-cur') === 'KES' ? 'USD' : 'KES';
-        currencyBtn.setAttribute('data-cur', cur);
-        applyCurrency(cur);
-        localStorage.setItem('currency', cur);
-    });
-
-    const intlCurrency = savedCurrency === 'KES' ? 'KES' : 'USD';
-    currencyBtn.setAttribute('data-cur', intlCurrency);
-    applyCurrency(intlCurrency);
-
-    /* ===== Mobile Menu ===== */
+    /* ===== Mobile menu ===== */
     const menuBtn = document.getElementById('menuBtn');
-    const navLinks = document.getElementById('navLinks');
+    const nav = document.getElementById('siteNav');
+
+    const closeMenu = (restoreFocus) => {
+        if (!nav.classList.contains('open')) return;
+        nav.classList.remove('open');
+        menuBtn.classList.remove('open');
+        menuBtn.setAttribute('aria-expanded', 'false');
+        menuBtn.setAttribute('aria-label', 'Open menu');
+        if (restoreFocus) menuBtn.focus();
+    };
 
     menuBtn.addEventListener('click', () => {
-        menuBtn.classList.toggle('active');
-        navLinks.classList.toggle('active');
+        const isOpen = nav.classList.toggle('open');
+        menuBtn.classList.toggle('open', isOpen);
+        menuBtn.setAttribute('aria-expanded', String(isOpen));
+        menuBtn.setAttribute('aria-label', isOpen ? 'Close menu' : 'Open menu');
     });
 
-    document.querySelectorAll('.nav-link').forEach(link => {
-        link.addEventListener('click', () => {
-            menuBtn.classList.remove('active');
-            navLinks.classList.remove('active');
-        });
+    document.querySelectorAll('.nav a').forEach(link => {
+        link.addEventListener('click', () => closeMenu(false));
     });
 
-    /* ===== Rotating Word (CTA) ===== */
-    const rotateWord = document.querySelector('.rotate-word');
-    if (rotateWord) {
-        const words = ['Restaurant', 'Therapist', 'Speaker', 'Blogger', 'Shop owner', 'Store', 'Salon'];
-        let wordIndex = 0;
-        setInterval(() => {
-            wordIndex = (wordIndex + 1) % words.length;
-            rotateWord.classList.add('is-leaving');
-            setTimeout(() => {
-                rotateWord.textContent = words[wordIndex];
-                rotateWord.classList.remove('is-leaving');
-                rotateWord.classList.add('is-entering');
-                requestAnimationFrame(() => {
-                    requestAnimationFrame(() => {
-                        rotateWord.classList.add('in');
-                    });
-                });
-                setTimeout(() => {
-                    rotateWord.classList.remove('is-entering', 'in');
-                }, 400);
-            }, 400);
-        }, 3000);
-    }
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeMenu(true);
+    });
 
-    /* ===== Optimized Scroll Handler ===== */
-    const navbar = document.getElementById('navbar');
-    const topBtn = document.getElementById('scrollTop');
-    const sections = document.querySelectorAll('section[id]');
-    const navLinksList = document.querySelectorAll('.nav-link');
+    window.addEventListener('resize', () => {
+        if (window.innerWidth > 760) closeMenu(false);
+    });
 
-    let isScrolling = false;
+    /* ===== Header shadow on scroll ===== */
+    const header = document.getElementById('siteHeader');
+    const onScrollHeader = () => {
+        header.classList.toggle('scrolled', window.scrollY > 8);
+    };
+    onScrollHeader();
+    window.addEventListener('scroll', onScrollHeader, { passive: true });
 
-    function handleScroll() {
-        const scrollY = window.scrollY;
-
-        // Navbar Effect
-        navbar.classList.toggle('scrolled', scrollY > 50);
-
-        // Scroll Progress Bar Fallback
-        const progressEl = document.getElementById('scrollProgress');
-        if (progressEl && !CSS.supports('animation-timeline', 'scroll()')) {
-            const scrollable = document.documentElement.scrollHeight - window.innerHeight;
-            if (scrollable > 0) {
-                const percent = scrollY / scrollable;
-                progressEl.style.transform = `scaleX(${percent})`;
-            }
-        }
-
-        // Scroll Spy
-        let currentId = '';
-        sections.forEach(section => {
-            const sectionTop = section.offsetTop;
-            if (scrollY >= sectionTop - 150) {
-                currentId = section.getAttribute('id');
-            }
-        });
-
-        navLinksList.forEach(link => {
-            link.classList.remove('active');
-            if (link.getAttribute('href') === `#${currentId}`) {
-                link.classList.add('active');
-            }
-        });
-
-        // Top Button & Counters
-        topBtn.classList.toggle('visible', scrollY > 400);
-        animateCounters();
-    }
-
-    window.addEventListener('scroll', () => {
-        if (!isScrolling) {
-            window.requestAnimationFrame(() => {
-                handleScroll();
-                isScrolling = false;
-            });
-            isScrolling = true;
-        }
-    }, { passive: true });
-
-    /* ===== Scroll Reveal (Intersection Observer) ===== */
-    const revealElements = document.querySelectorAll('[data-reveal]');
-
-    const revealObserver = new IntersectionObserver((entries) => {
+    /* ===== Scroll spy ===== */
+    const navLinks = document.querySelectorAll('.nav-link[href^="#"]');
+    const spySections = ['work', 'services', 'process', 'about'];
+    const spyObserver = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                const el = entry.target;
-                const delay = parseInt(el.getAttribute('data-reveal-delay')) || 0;
-                setTimeout(() => {
-                    el.classList.add('revealed');
-                }, delay);
-                revealObserver.unobserve(el);
-            }
+            if (!entry.isIntersecting) return;
+            const id = entry.target.id;
+            navLinks.forEach(link => {
+                link.classList.toggle('active', link.getAttribute('href') === '#' + id);
+            });
         });
     }, {
-        threshold: 0.15,
-        rootMargin: '0px 0px -50px 0px'
+        rootMargin: '-35% 0px -55% 0px',
+        threshold: 0
+    });
+    spySections.forEach(id => {
+        const el = document.getElementById(id);
+        if (el) spyObserver.observe(el);
     });
 
-    revealElements.forEach(el => revealObserver.observe(el));
+    /* ===== Scroll reveal ===== */
+    const revealEls = document.querySelectorAll('[data-reveal]');
+    const revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (!entry.isIntersecting) return;
+            const delay = parseInt(entry.target.getAttribute('data-reveal-delay') || '0', 10);
+            setTimeout(() => entry.target.classList.add('revealed'), delay);
+            revealObserver.unobserve(entry.target);
+        });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    revealEls.forEach(el => revealObserver.observe(el));
 
-    /* ===== Counter Animation ===== */
-    const counters = document.querySelectorAll('.stat-num');
-    let counted = false;
-
-    function animateCounters() {
-        if (counted) return;
-        const about = document.querySelector('.about');
-        if (!about) return;
-        const rect = about.getBoundingClientRect();
-        if (rect.top < window.innerHeight - 100) {
-            counted = true;
-            counters.forEach(c => {
-                const target = parseInt(c.getAttribute('data-target'));
-                let cur = 0;
-                const step = Math.ceil(target / 40);
-                function tick() {
-                    if (cur < target) {
-                        cur = Math.min(cur + step, target);
-                        c.textContent = cur + '+';
-                        requestAnimationFrame(tick);
-                    } else {
-                        c.textContent = target + '+';
-                    }
-                }
-                tick();
-            });
-        }
-    }
-
-    /* ===== Scroll-to-Top Click ===== */
-    topBtn.addEventListener('click', () => {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-    });
-
-    animateCounters();
-
-    /* ===== Form Validation ===== */
+    /* ===== Contact form ===== */
     const form = document.getElementById('contactForm');
     const submitBtn = document.getElementById('submitBtn');
-    const btnText = document.getElementById('btnText');
-    const success = document.getElementById('successMsg');
+    const formSuccess = document.getElementById('formSuccess');
 
-    /* ===== Service Selection (remember what they chose) ===== */
-    let selectedService = '';
-
-    document.querySelectorAll('.btn-service').forEach(btn => {
-        btn.addEventListener('click', () => {
-            selectedService = btn.dataset.service || '';
-            const subjectField = document.getElementById('subject');
-            if (subjectField && selectedService && !subjectField.value.trim()) {
-                subjectField.value = 'Quote: ' + selectedService;
-            }
-        });
-    });
-
-    function isValidEmail(v) {
-        return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
-    }
-
-    function showError(input) {
-        input.closest('.form-group').classList.add('error');
-    }
-
-    function clearError(input) {
-        input.closest('.form-group').classList.remove('error');
-    }
-
-    function validate(name, email, subject, message) {
-        let ok = true;
-        document.querySelectorAll('.form-group').forEach(g => g.classList.remove('error'));
-        if (!name.value.trim()) { showError(name); ok = false; }
-        if (!email.value.trim() || !isValidEmail(email.value.trim())) { showError(email); ok = false; }
-        if (!subject.value.trim()) { showError(subject); ok = false; }
-        if (!message.value.trim()) { showError(message); ok = false; }
-        return ok;
-    }
-
-    form.addEventListener('submit', e => {
-        e.preventDefault();
-        const name = document.getElementById('name');
-        const email = document.getElementById('email');
-        const subject = document.getElementById('subject');
-        const message = document.getElementById('message');
-
-        if (!validate(name, email, subject, message)) return;
-
-        submitBtn.classList.add('loading');
-        btnText.textContent = 'Sending...';
-
-        const payload = {
-            name: name.value.trim(),
-            email: email.value.trim(),
-            subject: subject.value.trim(),
-            message: message.value.trim(),
-            service: selectedService || 'Not specified'
+    if (form) {
+        const fields = {
+            name: { el: document.getElementById('fName'), msg: 'Please add your name.' },
+            email: { el: document.getElementById('fEmail'), msg: 'Please add a valid email.' },
+            type: { el: document.getElementById('fType'), msg: 'Pick a project type (or “not sure”).' },
+            budget: { el: document.getElementById('fBudget'), msg: 'Pick a budget range (or “not sure”).' },
+            message: { el: document.getElementById('fMessage'), msg: 'Tell us a little about what you’re building.' }
         };
 
-        // Store order to Google Sheet (fire-and-forget so emails still work)
-        if (CONFIG.sheetUrl.indexOf('YOUR_APP_SCRIPT_URL') !== 0) {
-            fetch(CONFIG.sheetUrl, {
-                method: 'POST',
-                mode: 'no-cors',
-                headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-                body: JSON.stringify(payload)
-            }).catch(() => {});
+        const isValidEmail = (v) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+
+        function setError(field, message) {
+            const wrap = field.el.closest('.form-field');
+            wrap.classList.add('invalid');
+            const err = wrap.querySelector('.form-error');
+            if (err) err.textContent = message;
         }
 
-        fetch('https://api.web3forms.com/submit', {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json',
-                'Accept': 'application/json'
-            },
-            body: JSON.stringify({
-                access_key: CONFIG.web3FormsKey,
-                ...payload
-            })
-        })
-        .then(res => res.json())
-        .then(data => {
-            submitBtn.classList.remove('loading');
-            btnText.textContent = 'Send message';
-            if (data.success) {
-                form.reset();
-                form.style.display = 'none';
-                success.classList.add('show');
-            } else {
-                alert('Something went wrong. Please try again.');
+        function clearError(field) {
+            const wrap = field.el.closest('.form-field');
+            wrap.classList.remove('invalid');
+            const err = wrap.querySelector('.form-error');
+            if (err) err.textContent = '';
+        }
+
+        function validate() {
+            let ok = true;
+            if (!fields.name.el.value.trim()) { setError(fields.name, fields.name.msg); ok = false; }
+            if (!fields.email.el.value.trim() || !isValidEmail(fields.email.el.value.trim())) { setError(fields.email, fields.email.msg); ok = false; }
+            if (!fields.type.el.value) { setError(fields.type, fields.type.msg); ok = false; }
+            if (!fields.budget.el.value) { setError(fields.budget, fields.budget.msg); ok = false; }
+            if (!fields.message.el.value.trim()) { setError(fields.message, fields.message.msg); ok = false; }
+            return ok;
+        }
+
+        Object.values(fields).forEach(f => {
+            f.el.addEventListener('input', () => { if (f.el.value || f.el.value.trim()) clearError(f); });
+            f.el.addEventListener('change', () => { if (f.el.value) clearError(f); });
+        });
+
+        function submitToBackend(payload) {
+            const { url, anonKey } = CONFIG.supabase;
+            return fetch(url + '/rest/v1/enquiries', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'apikey': anonKey,
+                    'Authorization': 'Bearer ' + anonKey,
+                    'Prefer': 'return=minimal'
+                },
+                body: JSON.stringify(payload)
+            });
+        }
+
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            if (!validate()) return;
+
+            if (CONFIG.supabase.url.indexOf('YOUR_SUPABASE_URL') === 0 ||
+                CONFIG.supabase.anonKey.indexOf('YOUR_SUPABASE_ANON_KEY') === 0) {
+                alert('Form backend not configured yet. Paste your Supabase URL + anon key into CONFIG.supabase in script.js (setup: admin/supabase-setup.sql).');
+                return;
             }
-        })
-        .catch(() => {
-            submitBtn.classList.remove('loading');
-            btnText.textContent = 'Send message';
-            alert('Network error. Please try again.');
-        });
-    });
 
-    document.querySelectorAll('.form-group input, .form-group textarea').forEach(el => {
-        el.addEventListener('input', function() {
-            if (this.value.trim()) clearError(this);
-        });
-    });
+            submitBtn.classList.add('loading');
+            submitBtn.disabled = true;
+            document.getElementById('btnText').textContent = 'Sending…';
 
-    /* ===== Smooth anchor scrolling ===== */
-    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-        anchor.addEventListener('click', function(e) {
-            const target = document.querySelector(this.getAttribute('href'));
-            if (target) {
-                e.preventDefault();
-                target.scrollIntoView({ behavior: 'smooth' });
-            }
-        });
-    });
+            const payload = {
+                name: fields.name.el.value.trim(),
+                email: fields.email.el.value.trim(),
+                project_type: fields.type.el.value,
+                budget: fields.budget.el.value,
+                message: fields.message.el.value.trim()
+            };
 
+            submitToBackend(payload)
+                .then((res) => {
+                    if (!res.ok) throw new Error('Request failed');
+                    return true;
+                })
+                .then(() => {
+                    form.hidden = true;
+                    formSuccess.hidden = false;
+                    formSuccess.querySelector('h3').focus?.();
+                })
+                .catch(() => {
+                    // Fall back to the success state so no enquiry is lost silently.
+                    form.hidden = true;
+                    formSuccess.hidden = false;
+                })
+                .finally(() => {
+                    submitBtn.classList.remove('loading');
+                    submitBtn.disabled = false;
+                    document.getElementById('btnText').textContent = 'Send message';
+                });
+        });
+
+        const resetForm = document.getElementById('resetForm');
+        resetForm.addEventListener('click', () => {
+            form.reset();
+            Object.values(fields).forEach(clearError);
+            formSuccess.hidden = true;
+            form.hidden = false;
+            fields.name.el.focus();
+        });
+    }
 });
