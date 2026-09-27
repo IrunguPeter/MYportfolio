@@ -7,6 +7,7 @@ import {
   Clock3,
   Code2,
   Globe2,
+  Loader2,
   Menu,
   MessageCircle,
   MousePointer2,
@@ -17,6 +18,22 @@ import {
   Zap,
 } from "lucide-react";
 import { toast } from "sonner";
+import { insertEnquiry, isSupabaseConfigured } from "../lib/supabase";
+
+const projectTypes = [
+  "Launch a new website",
+  "Sell online / add M-Pesa",
+  "Build a custom web app",
+  "Not sure yet — let’s talk",
+];
+
+const budgetRanges = [
+  "Under KSh 25,000",
+  "KSh 25,000 – 70,000",
+  "KSh 70,000 – 100,000",
+  "KSh 100,000+",
+  "Not sure yet — let’s talk",
+];
 
 const work = [
   { label: "01 / Wellness", title: "Move more freely.", accent: "cobalt", imagePosition: "object-left" },
@@ -52,16 +69,46 @@ export default function Home() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [openFaq, setOpenFaq] = useState<number | null>(0);
   const [formSent, setFormSent] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [formError, setFormError] = useState<string | null>(null);
 
   const scrollTo = (id: string) => {
     setMenuOpen(false);
     document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
   };
 
-  const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    setFormSent(true);
-    toast.success("Message received — we’ll be in touch within 24 hours.");
+    if (submitting) return;
+
+    const form = event.currentTarget;
+    const data = new FormData(form);
+    const field = (name: string) => String(data.get(name) ?? "").trim();
+
+    if (!isSupabaseConfigured()) {
+      setFormError("Enquiries are offline right now — WhatsApp us instead and we’ll pick it up straight away.");
+      return;
+    }
+
+    setFormError(null);
+    setSubmitting(true);
+    try {
+      await insertEnquiry({
+        name: field("name"),
+        email: field("email"),
+        project_type: field("project"),
+        budget: field("budget"),
+        message: field("message"),
+      });
+      setFormSent(true);
+      form.reset();
+      toast.success("Message received — we’ll be in touch within 24 hours.");
+    } catch (error) {
+      console.error("Enquiry failed:", error);
+      setFormError("That didn’t send. Please try again, or WhatsApp us and we’ll take it from there.");
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -230,7 +277,7 @@ export default function Home() {
           <div className="container grid gap-14 lg:grid-cols-[0.85fr_1.15fr] lg:items-end">
             <div><p className="eyebrow text-[#c8f169]">Let’s make it real / 06</p><h2 className="mt-4 max-w-[600px] font-display text-[clamp(3.5rem,7vw,7rem)] font-semibold leading-[0.86] tracking-[-0.08em]">Ready to be<br /><span className="text-[#c8f169]">seen?</span></h2><p className="mt-7 max-w-[400px] text-base leading-7 text-white/70">Tell us a little about what you’re building. We’ll reply with a useful next step, not a generic sales pitch.</p><a href="https://wa.me/254791555419" className="mt-8 inline-flex items-center gap-2 text-sm font-semibold text-[#c8f169] underline decoration-[#c8f169]/40 underline-offset-4"><MessageCircle className="h-4 w-4" /> Prefer WhatsApp? Start there.</a></div>
             <form onSubmit={handleSubmit} className="rounded-[24px] bg-white p-6 text-[#171717] shadow-[0_24px_80px_rgba(10,42,125,0.32)] sm:p-8">
-              {formSent ? <div className="flex min-h-[350px] flex-col items-center justify-center text-center"><span className="grid h-14 w-14 place-items-center rounded-full bg-[#c8f169] text-[#1747d1]"><Check className="h-7 w-7" /></span><h3 className="mt-6 font-display text-3xl font-medium tracking-tight">You’re on our list.</h3><p className="mt-3 max-w-[280px] text-sm leading-6 text-[#171717]/55">We’ll get back to you within 24 hours with a clear next step.</p><button type="button" onClick={() => setFormSent(false)} className="mt-7 text-xs font-bold uppercase tracking-[0.16em] text-[#1747d1]">Send another message</button></div> : <><div className="mb-7 flex items-start justify-between"><div><p className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#1747d1]">Project enquiry</p><h3 className="mt-2 font-display text-3xl font-medium tracking-tight">What are we building?</h3></div><span className="grid h-10 w-10 place-items-center rounded-full bg-[#f1eee7]"><Send className="h-4 w-4 text-[#1747d1]" /></span></div><div className="grid gap-5 sm:grid-cols-2"><label className="field-label">Your name<input required name="name" placeholder="Jane Wanjiku" className="field-input" /></label><label className="field-label">Email address<input required type="email" name="email" placeholder="jane@business.com" className="field-input" /></label><label className="field-label sm:col-span-2">What do you need?<select name="project" className="field-input"><option>Launch a new website</option><option>Sell online / add M-Pesa</option><option>Build a custom web app</option><option>Not sure yet — let’s talk</option></select></label><label className="field-label sm:col-span-2">Tell us a little more<textarea required name="message" rows={3} placeholder="A sentence or two about your business and goals..." className="field-input resize-none" /></label></div><button type="submit" className="group mt-6 flex w-full items-center justify-center gap-3 rounded-full bg-[#171717] px-5 py-4 text-sm font-semibold text-white transition hover:bg-[#1747d1]">Send enquiry <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" /></button><p className="mt-4 text-center text-[11px] text-[#171717]/45">No commitment required · Honest pricing · Response within 24 hours</p></>}
+              {formSent ? <div className="flex min-h-[350px] flex-col items-center justify-center text-center"><span className="grid h-14 w-14 place-items-center rounded-full bg-[#c8f169] text-[#1747d1]"><Check className="h-7 w-7" /></span><h3 className="mt-6 font-display text-3xl font-medium tracking-tight">You’re on our list.</h3><p className="mt-3 max-w-[280px] text-sm leading-6 text-[#171717]/55">We’ll get back to you within 24 hours with a clear next step.</p><button type="button" onClick={() => { setFormSent(false); setFormError(null); }} className="mt-7 text-xs font-bold uppercase tracking-[0.16em] text-[#1747d1]">Send another message</button></div> : <><div className="mb-7 flex items-start justify-between"><div><p className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#1747d1]">Project enquiry</p><h3 className="mt-2 font-display text-3xl font-medium tracking-tight">What are we building?</h3></div><span className="grid h-10 w-10 place-items-center rounded-full bg-[#f1eee7]"><Send className="h-4 w-4 text-[#1747d1]" /></span></div><div className="grid gap-5 sm:grid-cols-2"><label className="field-label">Your name<input required name="name" placeholder="Jane Wanjiku" className="field-input" /></label><label className="field-label">Email address<input required type="email" name="email" placeholder="jane@business.com" className="field-input" /></label><label className="field-label">What do you need?<select required name="project" className="field-input">{projectTypes.map((type) => <option key={type}>{type}</option>)}</select></label><label className="field-label">Budget range<select required name="budget" className="field-input">{budgetRanges.map((range) => <option key={range}>{range}</option>)}</select></label><label className="field-label sm:col-span-2">Tell us a little more<textarea required name="message" rows={3} placeholder="A sentence or two about your business and goals..." className="field-input resize-none" /></label></div><button type="submit" disabled={submitting} className="group mt-6 flex w-full items-center justify-center gap-3 rounded-full bg-[#171717] px-5 py-4 text-sm font-semibold text-white transition hover:bg-[#1747d1] disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:bg-[#171717]">{submitting ? "Sending…" : "Send enquiry"} {submitting ? <Loader2 className="h-4 w-4 animate-spin" /> : <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />}</button>{formError && <div role="alert" className="mt-4 rounded-xl bg-[#fdecec] px-4 py-3 text-center text-[13px] font-medium leading-5 text-[#a32020]"><p>{formError}</p><a href="https://wa.me/254791555419" className="mt-2 inline-flex items-center justify-center gap-1.5 font-semibold underline underline-offset-2"><MessageCircle className="h-3.5 w-3.5" /> WhatsApp us instead</a></div>}<p className="mt-4 text-center text-[11px] text-[#171717]/45">No commitment required · Honest pricing · Response within 24 hours</p></>}
             </form>
           </div>
         </section>
