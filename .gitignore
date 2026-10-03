@@ -7,6 +7,9 @@ dist/
 build/
 *.dist
 
+# Vercel
+.vercel
+
 # Environment variables
 .env
 .env.local
@@ -111,3 +114,4 @@ temp/
 # Manus version file (auto-generated, not part of source)
 client/public/__manus__/version.json
 .project-config.json
+.env*
