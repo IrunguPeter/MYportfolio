@@ -26,10 +26,11 @@
   --card-foreground: #171717;
   --primary: #1747d1;
   --primary-foreground: #ffffff;
+  --accent: #c8f169;
   --border: rgba(23, 23, 23, 0.12);
   --input: rgba(23, 23, 23, 0.15);
   --ring: #1747d1;
-  --radius: 1rem;
+  --radius: 0.875rem;
 }
 
 * { box-sizing: border-box; }
@@ -46,6 +47,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 @layer components {
   .container { width: 100%; max-width: 1280px; margin-inline: auto; padding-inline: 1.25rem; }
   .font-display { font-family: "DM Serif Display", Georgia, serif; }
+  .font-ui { font-family: "DM Sans", system-ui, -apple-system, sans-serif; }
   .nav-link { position: relative; color: rgba(23, 23, 23, 0.58); font-size: 13px; font-weight: 600; transition: color 180ms ease; }
   .nav-link:hover { color: #1747d1; }
   .nav-link::after { content: ""; position: absolute; left: 0; right: 100%; bottom: -7px; height: 2px; background: #c8f169; transition: right 180ms ease; }

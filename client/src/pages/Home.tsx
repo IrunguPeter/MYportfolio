@@ -190,10 +190,10 @@ export default function Home() {
     >
       <div className="pointer-events-none fixed inset-0 z-50 opacity-[0.035] noise" />
 
-      <header className="relative z-40 border-b border-[#171717]/10 bg-[#f7f5ef]/90 backdrop-blur-xl">
-        <nav className="container flex h-[76px] items-center justify-between" aria-label="Main navigation">
+      <header className="relative z-40 border-b border-[#171717]/10 bg-[#f7f5ef]/95 backdrop-blur-xl">
+        <nav className="container flex h-[72px] items-center justify-between" aria-label="Main navigation">
           <Logo />
-          <div className="hidden items-center gap-8 md:flex">
+          <div className="hidden items-center gap-7 md:flex">
             <button onClick={() => scrollTo("work")} className="nav-link">
               Work
             </button>
@@ -203,27 +203,24 @@ export default function Home() {
             <button onClick={() => scrollTo("pricing")} className="nav-link">
               Pricing
             </button>
-            <button onClick={() => scrollTo("process")} className="nav-link">
-              Process
-            </button>
-            <button onClick={() => scrollTo("about")} className="nav-link">
-              About
+            <button onClick={() => scrollTo("contact")} className="nav-link">
+              Contact
             </button>
           </div>
-          <div className="hidden items-center gap-3 md:flex">
+          <div className="hidden items-center gap-2 md:flex">
             <a
               href={WHATSAPP_URL}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-2 rounded-full border border-[#171717]/15 px-4 py-2.5 text-[13px] font-semibold text-[#171717] transition hover:border-[#1747d1] hover:text-[#1747d1]"
+              className="inline-flex items-center gap-2 rounded-full border border-[#171717]/15 px-4 py-2 text-[13px] font-semibold text-[#171717] transition hover:border-[#1747d1] hover:text-[#1747d1]"
             >
               <MessageCircle className="h-4 w-4" /> WhatsApp
             </a>
             <button
               onClick={() => scrollTo("contact")}
-              className="group flex items-center gap-2 rounded-full bg-[#171717] px-4 py-2.5 text-[13px] font-semibold text-white transition hover:bg-[#1747d1]"
+              className="group flex items-center gap-2 rounded-full bg-[#1747d1] px-4 py-2 text-[13px] font-semibold text-white transition hover:bg-[#123bb8]"
             >
-              Get a free estimate{" "}
+              Start a project
               <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </button>
           </div>
@@ -274,46 +271,48 @@ export default function Home() {
       </header>
 
       <main>
-        <section className="container relative grid items-center gap-10 py-14 lg:grid-cols-[0.95fr_1.05fr] lg:gap-12 lg:py-20">
+        <section className="container relative grid items-center gap-10 py-12 lg:grid-cols-[1fr_1fr] lg:gap-14 lg:py-18">
           <div className="relative z-10 max-w-[640px] animate-rise">
-            <div className="mb-7 flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#1747d1]">
-              <span className="h-2 w-2 rounded-full bg-[#c8f169] ring-4 ring-[#c8f169]/30" />
+            <div className="mb-6 flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.24em] text-[#1747d1]">
+              <span className="h-1.5 w-1.5 rounded-full bg-[#c8f169]" />
               Nairobi web studio · Replies within 24h
             </div>
-            <h1 className="max-w-[700px] font-display text-[clamp(3.2rem,6.8vw,6.4rem)] font-semibold leading-[0.9] tracking-[-0.07em] text-[#171717]">
-              Websites that help you get{" "}
+            <h1 className="max-w-[680px] font-display text-[clamp(2.8rem,6vw,5.6rem)] font-medium leading-[0.92] tracking-[-0.06em] text-[#171717]">
+              Websites that help Kenyan businesses get{" "}
               <span className="text-[#1747d1]">discovered, trusted & paid.</span>
             </h1>
-            <p className="mt-8 max-w-[460px] text-[17px] leading-7 text-[#171717]/65 sm:text-[18px]">
-              Fast, conversion-focused sites for Kenyan freelancers, creators, and small businesses — live in
-              7–14 days.
+            <p className="mt-6 max-w-[460px] text-[16px] leading-7 text-[#171717]/70 sm:text-[17px]">
+              Fast, conversion-focused sites for freelancers, creators, and small businesses — live in 7–14 days.
             </p>
-            <div className="mt-9 flex flex-wrap items-center gap-3">
-              <a href={WHATSAPP_URL} target="_blank" rel="noreferrer" className="group">
-                <ArrowButton>
-                  <MessageCircle className="h-4 w-4" /> Chat on WhatsApp
-                </ArrowButton>
-              </a>
+            <div className="mt-8 flex flex-wrap items-center gap-3">
               <button
                 onClick={() => scrollTo("contact")}
-                className="group inline-flex items-center gap-2 rounded-full border border-[#171717]/15 px-5 py-3 text-[13px] font-semibold text-[#171717] transition hover:border-[#1747d1] hover:text-[#1747d1]"
+                className="group inline-flex items-center gap-2 rounded-full bg-[#1747d1] px-6 py-3 text-[13px] font-semibold text-white transition hover:bg-[#123bb8]"
               >
-                Get a free estimate
+                Start a project
                 <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </button>
+              <a
+                href={WHATSAPP_URL}
+                target="_blank"
+                rel="noreferrer"
+                className="group inline-flex items-center gap-2 rounded-full border border-[#171717]/15 px-6 py-3 text-[13px] font-semibold text-[#171717] transition hover:border-[#1747d1] hover:text-[#1747d1]"
+              >
+                <MessageCircle className="h-4 w-4" /> Chat on WhatsApp
+              </a>
             </div>
-            <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3 text-xs font-medium text-[#171717]/50">
-              <span className="inline-flex items-center gap-2">
+            <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-medium text-[#171717]/55">
+              <span className="inline-flex items-center gap-1.5">
                 <Clock3 className="h-3.5 w-3.5 text-[#1747d1]" /> 7–14 day launch
               </span>
-              <span className="inline-flex items-center gap-2">
+              <span className="inline-flex items-center gap-1.5">
                 <Zap className="h-3.5 w-3.5 text-[#1747d1]" /> From KSh 18,000
               </span>
               <button
                 onClick={() => scrollTo("work")}
-                className="inline-flex items-center gap-1.5 text-[#171717]/55 transition hover:text-[#1747d1]"
+                className="inline-flex items-center gap-1.5 text-[#171717]/60 transition hover:text-[#1747d1]"
               >
-                See selected work <ArrowDownRight className="h-3.5 w-3.5" />
+                See work <ArrowDownRight className="h-3.5 w-3.5" />
               </button>
             </div>
           </div>
@@ -330,19 +329,19 @@ export default function Home() {
         </section>
 
         <section className="border-y border-[#171717]/10 bg-[#1747d1] text-white">
-          <div className="container grid gap-6 py-6 sm:grid-cols-3 sm:gap-4">
+          <div className="container grid gap-6 py-5 sm:grid-cols-3 sm:gap-4">
             {[
-              { icon: Globe2, label: "Get discovered", text: "A real site that ranks and looks credible." },
+              { icon: Globe2, label: "Get discovered", text: "A site that looks credible and gets found." },
               { icon: ShieldCheck, label: "Earn trust", text: "Clear offer, proof, and easy contact." },
               { icon: Zap, label: "Get paid", text: "WhatsApp, bookings, or M-Pesa checkout." },
             ].map(({ icon: Icon, label, text }) => (
               <div key={label} className="flex items-start gap-3">
-                <span className="mt-0.5 grid h-9 w-9 shrink-0 place-items-center rounded-full bg-white/10">
+                <span className="mt-0.5 grid h-8 w-8 shrink-0 place-items-center rounded-full bg-white/10">
                   <Icon className="h-4 w-4 text-[#c8f169]" />
                 </span>
                 <div>
-                  <p className="font-display text-lg font-medium tracking-tight">{label}</p>
-                  <p className="mt-1 text-sm text-white/65">{text}</p>
+                  <p className="text-sm font-semibold tracking-tight">{label}</p>
+                  <p className="mt-0.5 text-xs text-white/70">{text}</p>
                 </div>
               </div>
             ))}
@@ -435,89 +434,84 @@ export default function Home() {
           </div>
         </section>
 
-        <section id="services" className="scroll-mt-20 bg-[#e8e2d8] py-24 sm:py-32">
+        <section id="services" className="scroll-mt-20 bg-[#e8e2d8] py-16 sm:py-24">
           <div className="container">
-            <div className="grid gap-12 lg:grid-cols-[0.75fr_1.25fr]">
+            <div className="mb-10 flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
               <div>
-                <p className="eyebrow">What we make / 02</p>
-                <h2 className="section-title mt-4">
+                <p className="eyebrow">Services / 02</p>
+                <h2 className="section-title mt-3">
                   Pick your
-                  <br />
-                  <span className="text-[#1747d1]">next move.</span>
+                  <span className="text-[#1747d1]"> next move.</span>
                 </h2>
-                <p className="mt-6 max-w-[320px] text-sm leading-6 text-[#171717]/60">
-                  Three clear paths. Tell us where you are — we’ll recommend the fastest route to a site that
-                  works.
-                </p>
-                <a href={WHATSAPP_URL} target="_blank" rel="noreferrer" className="group mt-9 inline-flex">
-                  <ArrowButton dark>
-                    <MessageCircle className="h-4 w-4" /> Ask which package fits
-                  </ArrowButton>
-                </a>
               </div>
-              <div className="divide-y divide-[#171717]/15 border-y border-[#171717]/15">
-                {[
-                  {
-                    number: "01",
-                    title: "Launch",
-                    price: "From KSh 18,000",
-                    text: "Start with Launch Lite (one page) or a full Launch site for your brand, service, or local business.",
-                    tags: "Lite · Portfolio · Landing page · Microbusiness site",
-                    icon: Sparkles,
-                  },
-                  {
-                    number: "02",
-                    title: "Sell",
-                    price: "From KSh 70,000",
-                    text: "A storefront that makes it easy to browse, pay with M-Pesa, book, and come back.",
-                    tags: "E-store · M-Pesa · Bookings",
-                    icon: MousePointer2,
-                  },
-                  {
-                    number: "03",
-                    title: "Scale",
-                    price: "From KSh 100,000",
-                    text: "Custom digital tools for the way your team actually works.",
-                    tags: "POS · Dashboards · Web apps",
-                    icon: Code2,
-                  },
-                ].map(({ number, title, text, tags, price, icon: Icon }) => (
-                  <button
-                    key={number}
-                    type="button"
-                    onClick={() => scrollTo("contact")}
-                    className="group grid w-full gap-5 py-7 text-left sm:grid-cols-[72px_1fr_auto] sm:items-start"
-                  >
-                    <span className="font-display text-lg font-medium text-[#1747d1]">{number}</span>
+              <p className="max-w-[320px] text-sm leading-6 text-[#171717]/65">
+                Three clear paths. Tell us where you are — we’ll recommend the fastest route to a site that works.
+              </p>
+            </div>
+            <div className="grid gap-4 md:grid-cols-3">
+              {[
+                {
+                  title: "Launch",
+                  price: "From KSh 18,000",
+                  text: "One page or up to 5 pages to look credible and get enquiries fast.",
+                  tags: "Lite · Portfolio · Landing",
+                  icon: Sparkles,
+                },
+                {
+                  title: "Sell",
+                  price: "From KSh 70,000",
+                  text: "Online store with catalogue, M-Pesa, or bookings built for conversion.",
+                  tags: "E-store · M-Pesa · Bookings",
+                  icon: MousePointer2,
+                },
+                {
+                  title: "Scale",
+                  price: "From KSh 100,000",
+                  text: "Custom web apps, POS, dashboards, and integrations tailored to your workflow.",
+                  tags: "POS · Dashboards · Web apps",
+                  icon: Code2,
+                },
+              ].map(({ title, text, tags, price, icon: Icon }) => (
+                <button
+                  key={title}
+                  type="button"
+                  onClick={() => scrollTo("contact")}
+                  className="group relative flex flex-col overflow-hidden rounded-[18px] border border-[#171717]/10 bg-white/70 p-6 text-left transition hover:-translate-y-1 hover:shadow-[0_16px_40px_rgba(23,23,23,0.08)]"
+                >
+                  <div className="flex items-start justify-between">
                     <div>
-                      <h3 className="flex flex-wrap items-center gap-3 font-display text-3xl font-medium tracking-tight">
-                        {title}
-                        <Icon className="h-5 w-5 text-[#1747d1] opacity-0 transition group-hover:opacity-100" />
-                      </h3>
-                      <p className="mt-2 max-w-[420px] text-sm leading-6 text-[#171717]/60">{text}</p>
-                      <p className="mt-3 text-[10px] font-bold uppercase tracking-[0.14em] text-[#171717]/45">
-                        {tags}
-                      </p>
+                      <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#1747d1]">{title}</p>
+                      <h3 className="mt-2 font-display text-2xl font-medium tracking-tight">{title}</h3>
                     </div>
-                    <div className="flex items-center gap-3 sm:flex-col sm:items-end">
-                      <span className="text-[12px] font-semibold text-[#1747d1]">{price}</span>
-                      <ArrowUpRight className="h-5 w-5 text-[#1747d1] transition-transform group-hover:-translate-y-1 group-hover:translate-x-1" />
-                    </div>
-                  </button>
-                ))}
-              </div>
+                    <Icon className="h-5 w-5 text-[#1747d1]" />
+                  </div>
+                  <p className="mt-3 text-sm leading-6 text-[#171717]/70">{text}</p>
+                  <p className="mt-4 text-[10px] font-bold uppercase tracking-[0.14em] text-[#171717]/45">{tags}</p>
+                  <div className="mt-6 flex items-center justify-between">
+                    <span className="text-sm font-semibold text-[#1747d1]">{price}</span>
+                    <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#171717] group-hover:text-[#1747d1]">
+                      Get estimate <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                    </span>
+                  </div>
+                </button>
+              ))}
+            </div>
+            <div className="mt-8 flex flex-wrap items-center gap-3">
+              <a href={WHATSAPP_URL} target="_blank" rel="noreferrer" className="group inline-flex items-center gap-2 rounded-full bg-[#171717] px-5 py-2.5 text-[13px] font-semibold text-white transition hover:bg-[#1747d1]">
+                <MessageCircle className="h-4 w-4" /> Ask which package fits
+                <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              </a>
             </div>
           </div>
         </section>
 
-        <section id="process" className="container scroll-mt-20 py-24 sm:py-32">
-          <div className="grid gap-12 lg:grid-cols-[0.7fr_1.3fr]">
+        <section id="process" className="container scroll-mt-20 py-16 sm:py-24">
+          <div className="grid gap-10 lg:grid-cols-[0.7fr_1.3fr]">
             <div>
               <p className="eyebrow">How it works / 03</p>
-              <h2 className="section-title mt-4">
+              <h2 className="section-title mt-3">
                 From chat to
-                <br />
-                <span className="text-[#1747d1]">live site.</span>
+                <span className="text-[#1747d1]"> live site.</span>
               </h2>
             </div>
             <div className="grid gap-8 sm:grid-cols-3">
@@ -525,23 +519,23 @@ export default function Home() {
                 {
                   num: "01",
                   title: "Share the idea",
-                  text: "WhatsApp or form — tell us what you sell, who it’s for, and when you need it live.",
+                  text: "WhatsApp or form — tell us what you sell and when you need it live.",
                 },
                 {
                   num: "02",
-                  title: "We build it",
-                  text: "You get a clear quote, then a polished working site with updates along the way.",
+                  title: "Get quote & build",
+                  text: "Clear quote, then we build with updates along the way.",
                 },
                 {
                   num: "03",
                   title: "Launch & grow",
-                  text: "Go live with confidence, handover docs, and support for the next version.",
+                  text: "Go live with handover and support for your next steps.",
                 },
               ].map((step) => (
-                <div key={step.num} className="border-t-2 border-[#1747d1] pt-5">
-                  <span className="font-display text-sm font-semibold text-[#1747d1]">{step.num}</span>
-                  <h3 className="mt-7 font-display text-2xl font-medium tracking-tight">{step.title}</h3>
-                  <p className="mt-3 text-sm leading-6 text-[#171717]/55">{step.text}</p>
+                <div key={step.num} className="border-t-2 border-[#1747d1] pt-4">
+                  <span className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#1747d1]">{step.num}</span>
+                  <h3 className="mt-4 font-display text-xl font-medium tracking-tight">{step.title}</h3>
+                  <p className="mt-2 text-sm leading-6 text-[#171717]/60">{step.text}</p>
                 </div>
               ))}
             </div>
@@ -573,19 +567,18 @@ export default function Home() {
           </div>
         </section>
 
-        <section id="pricing" className="scroll-mt-20 bg-[#e8e2d8] py-24 sm:py-32">
+        <section id="pricing" className="scroll-mt-20 bg-[#e8e2d8] py-16 sm:py-24">
           <div className="container">
-            <div className="mb-12 flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
+            <div className="mb-10 flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
               <div>
-                <p className="eyebrow">Simple starting points / 04</p>
-                <h2 className="section-title mt-4">
+                <p className="eyebrow">Pricing / 04</p>
+                <h2 className="section-title mt-3">
                   Know the
-                  <br />
-                  <span className="text-[#1747d1]">starting price.</span>
+                  <span className="text-[#1747d1]"> starting price.</span>
                 </h2>
               </div>
-              <p className="max-w-[310px] text-sm leading-6 text-[#171717]/60">
-                Start light with Launch Lite, or pick a full package. Final scope confirmed before you pay a deposit.
+              <p className="max-w-[310px] text-sm leading-6 text-[#171717]/65">
+                Start light with Launch Lite, or pick a full package. Final scope confirmed before deposit.
               </p>
             </div>
 
@@ -670,22 +663,21 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="border-y border-[#171717]/10 bg-[#c8f169] py-20 sm:py-28">
-          <div className="container grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:items-end">
+        <section className="border-y border-[#171717]/10 bg-[#c8f169] py-16 sm:py-24">
+          <div className="container grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:items-start">
             <div>
-              <p className="eyebrow">A little reassurance / 05</p>
-              <h2 className="section-title mt-4">
+              <p className="eyebrow">FAQ / 05</p>
+              <h2 className="section-title mt-3">
                 Questions,
-                <br />
-                <span className="text-[#1747d1]">answered.</span>
+                <span className="text-[#1747d1]"> answered.</span>
               </h2>
             </div>
             <div className="divide-y divide-[#171717]/20 border-y border-[#171717]/20">
-              {faqs.map(([question, answer], index) => (
-                <div key={question} className="py-5">
+              {faqs.slice(0, 5).map(([question, answer], index) => (
+                <div key={question} className="py-4">
                   <button
                     onClick={() => setOpenFaq(openFaq === index ? null : index)}
-                    className="flex w-full items-center justify-between gap-4 text-left font-display text-xl font-medium tracking-tight"
+                    className="flex w-full items-center justify-between gap-4 text-left font-display text-lg font-medium tracking-tight"
                   >
                     <span>{question}</span>
                     <ChevronDown
@@ -693,7 +685,7 @@ export default function Home() {
                     />
                   </button>
                   {openFaq === index && (
-                    <p className="mt-3 max-w-[620px] text-sm leading-6 text-[#171717]/60">{answer}</p>
+                    <p className="mt-2 max-w-[620px] text-sm leading-6 text-[#171717]/70">{answer}</p>
                   )}
                 </div>
               ))}
@@ -701,34 +693,33 @@ export default function Home() {
           </div>
         </section>
 
-        <section id="contact" className="scroll-mt-20 bg-[#1747d1] py-24 text-white sm:py-32">
-          <div className="container grid gap-14 lg:grid-cols-[0.9fr_1.1fr] lg:items-start">
+        <section id="contact" className="scroll-mt-20 bg-[#1747d1] py-16 text-white sm:py-24">
+          <div className="container grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-start">
             <div>
-              <p className="eyebrow text-[#c8f169]">Let’s make it real / 06</p>
-              <h2 className="mt-4 max-w-[600px] font-display text-[clamp(3.2rem,6.5vw,6.2rem)] font-semibold leading-[0.88] tracking-[-0.07em]">
+              <p className="eyebrow text-[#c8f169]">Contact / 06</p>
+              <h2 className="mt-3 max-w-[560px] font-display text-[clamp(2.8rem,6vw,5.2rem)] font-medium leading-[0.9] tracking-[-0.06em]">
                 Ready to get
-                <br />
-                <span className="text-[#c8f169]">customers?</span>
+                <span className="text-[#c8f169]"> customers?</span>
               </h2>
-              <p className="mt-7 max-w-[420px] text-base leading-7 text-white/70">
-                Prefer a quick chat? WhatsApp is fastest. Or leave a short enquiry — we’ll reply within 24 hours
-                with a clear next step, not a sales script.
+              <p className="mt-6 max-w-[420px] text-base leading-7 text-white/75">
+                WhatsApp is fastest. Or leave a short enquiry — we’ll reply within 24 hours with a clear next step.
               </p>
-              <a
-                href={WHATSAPP_URL}
-                target="_blank"
-                rel="noreferrer"
-                className="group mt-8 inline-flex"
-              >
-                <ArrowButton lime>
+              <div className="mt-8 flex flex-wrap gap-3">
+                <a
+                  href={WHATSAPP_URL}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="group inline-flex items-center gap-2 rounded-full bg-[#c8f169] px-5 py-2.5 text-[13px] font-semibold text-[#171717] transition hover:brightness-95"
+                >
                   <MessageCircle className="h-4 w-4" /> Start on WhatsApp
-                </ArrowButton>
-              </a>
-              <ul className="mt-10 space-y-3 text-sm text-white/70">
+                  <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                </a>
+              </div>
+              <ul className="mt-8 space-y-2 text-sm text-white/75">
                 {[
                   "Free estimate — no commitment",
                   "Launch Lite from KSh 18,000",
-                  "Most Launch sites live in 7–14 days",
+                  "Most sites live in 7–14 days",
                 ].map((item) => (
                   <li key={item} className="flex items-center gap-2.5">
                     <Check className="h-4 w-4 shrink-0 text-[#c8f169]" /> {item}
@@ -739,7 +730,7 @@ export default function Home() {
 
             <form
               onSubmit={handleSubmit}
-              className="rounded-[24px] bg-white p-6 text-[#171717] shadow-[0_24px_80px_rgba(10,42,125,0.32)] sm:p-8"
+              className="rounded-[18px] bg-white p-5 text-[#171717] shadow-[0_20px_60px_rgba(10,42,125,0.28)] sm:p-6"
             >
               {formSent ? (
                 <div className="flex min-h-[350px] flex-col items-center justify-center text-center">
@@ -776,8 +767,8 @@ export default function Home() {
                       <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#1747d1]">
                         Free estimate
                       </p>
-                      <h3 className="mt-2 font-display text-3xl font-medium tracking-tight">
-                        What are we building?
+                      <h3 className="mt-1 font-display text-2xl font-medium tracking-tight">
+                        Get a free estimate
                       </h3>
                     </div>
                     <span className="grid h-10 w-10 place-items-center rounded-full bg-[#f1eee7]">
@@ -827,7 +818,7 @@ export default function Home() {
                   <button
                     type="submit"
                     disabled={submitting}
-                    className="group mt-6 flex w-full items-center justify-center gap-3 rounded-full bg-[#171717] px-5 py-4 text-sm font-semibold text-white transition hover:bg-[#1747d1] disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:bg-[#171717]"
+                    className="group mt-6 flex w-full items-center justify-center gap-3 rounded-full bg-[#1747d1] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#123bb8] disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:bg-[#1747d1]"
                   >
                     {submitting ? "Sending…" : "Get my free estimate"}
                     {submitting ? (
@@ -862,15 +853,15 @@ export default function Home() {
         </section>
       </main>
 
-      <footer className="bg-[#171717] py-8 text-white">
-        <div className="container flex flex-col gap-7 sm:flex-row sm:items-center sm:justify-between">
-          <div className="flex items-center gap-3">
-            <img src="/logo-mark.svg" alt="" className="h-8 w-8 rounded-lg" />
+      <footer className="bg-[#171717] py-6 text-white">
+        <div className="container flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex items-center gap-2.5">
+            <img src="/logo-mark.svg" alt="" className="h-7 w-7 rounded-lg" />
             <span className="text-sm font-semibold">
               DevStudio<span className="text-[#c8f169]">.</span>
             </span>
           </div>
-          <div className="flex flex-wrap gap-5 text-xs text-white/50">
+          <div className="flex flex-wrap gap-4 text-xs text-white/60">
             <a href="mailto:irungupeter204@gmail.com" className="transition hover:text-white">
               Email
             </a>
