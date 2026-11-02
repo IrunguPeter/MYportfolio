@@ -24,6 +24,25 @@ const WHATSAPP_URL =
   "https://wa.me/254791555419?text=" +
   encodeURIComponent("Hi DevStudio — I’d like a website for my business. Can we talk?");
 
+function enquiryWhatsAppUrl(fields: {
+  name: string;
+  email: string;
+  project: string;
+  budget: string;
+  message: string;
+}): string {
+  const text = [
+    "Hi DevStudio — I’d like a free estimate.",
+    `Name: ${fields.name}`,
+    `Email or WhatsApp: ${fields.email}`,
+    `What I need: ${fields.project}`,
+    `Budget: ${fields.budget}`,
+    `Details: ${fields.message || "No extra details provided."}`,
+  ].join("\n");
+
+  return `https://wa.me/254791555419?text=${encodeURIComponent(text)}`;
+}
+
 const projectTypes = [
   "Launch Lite (one-page site)",
   "Launch a new website",
@@ -156,9 +175,16 @@ export default function Home() {
     const form = event.currentTarget;
     const data = new FormData(form);
     const field = (name: string) => String(data.get(name) ?? "").trim();
+    const fields = {
+      name: field("name"),
+      email: field("email"),
+      project: field("project"),
+      budget: field("budget"),
+      message: field("message"),
+    };
 
     if (!isSupabaseConfigured()) {
-      setFormError("Enquiries are offline right now — WhatsApp us instead and we’ll pick it up straight away.");
+      window.location.href = enquiryWhatsAppUrl(fields);
       return;
     }
 
@@ -166,18 +192,18 @@ export default function Home() {
     setSubmitting(true);
     try {
       await insertEnquiry({
-        name: field("name"),
-        email: field("email"),
-        project_type: field("project"),
-        budget: field("budget"),
-        message: field("message") || "No extra details provided.",
+        name: fields.name,
+        email: fields.email,
+        project_type: fields.project,
+        budget: fields.budget,
+        message: fields.message || "No extra details provided.",
       });
       setFormSent(true);
       form.reset();
       toast.success("Message received — we’ll be in touch within 24 hours.");
     } catch (error) {
       console.error("Enquiry failed:", error);
-      setFormError("That didn’t send. Please try again, or WhatsApp us and we’ll take it from there.");
+      window.location.href = enquiryWhatsAppUrl(fields);
     } finally {
       setSubmitting(false);
     }
