@@ -37,7 +37,6 @@ import { Textarea } from "@/components/ui/textarea";
 import {
   CalendarDays,
   Check,
-  Copy,
   Download,
   ExternalLink,
   FileText,
@@ -47,15 +46,30 @@ import {
   LogIn,
   LogOut,
   Megaphone,
-  MessageCircle,
   RefreshCw,
   Trash2,
   TrendingDown,
   TrendingUp,
   Wallet,
 } from "lucide-react";
-import { isSupabaseConfigured, rpc, UnauthorizedError } from "@/lib/supabase";
-import { createCheckoutLink, isIntaSendConfigured } from "@/lib/intasend";
+import {
+  getEnquiries,
+  getTransactions,
+  addTransaction,
+  deleteTransaction,
+  getInvoices,
+  storeInvoice,
+  updateInvoiceStatus,
+  deleteInvoice,
+  getMarketingPlans,
+  addMarketingPlan,
+  updateMarketingStatus,
+  deleteMarketingPlan,
+  type Enquiry,
+  type Transaction,
+  type Invoice,
+  type MarketingPlan,
+} from "@/lib/api";
 
 const ADMIN_KEY_STORAGE = "adminKey";
 const CURRENCIES = ["KES", "USD", "EUR", "GBP", "ZAR", "TZS", "UGX"];
@@ -132,7 +146,6 @@ function adminKey(): string {
 }
 
 function apiError(e: unknown): string {
-  if (e instanceof UnauthorizedError) return "Session expired — re-enter your admin key.";
   return e instanceof Error ? e.message : "Something went wrong.";
 }
 
@@ -191,43 +204,37 @@ export default function Admin() {
   const [loading, setLoading] = useState(false);
   const [data, setData] = useState<AdminData>(EMPTY_DATA);
 
-  const configured = isSupabaseConfigured();
-
   const loadAll = useCallback(async () => {
     const k = adminKey();
     if (!k) return;
     setLoading(true);
     try {
       const [enquiries, transactions, invoices, plans] = await Promise.all([
-        rpc<Enquiry[]>("get_enquiries", { admin_key: k }),
-        rpc<Tx[]>("get_transactions", { admin_key: k }),
-        rpc<Invoice[]>("get_invoices", { admin_key: k }),
-        rpc<Plan[]>("get_marketing_plans", { admin_key: k }),
+        getEnquiries(),
+        getTransactions(),
+        getInvoices(),
+        getMarketingPlans(),
       ]);
       setData({
-        enquiries: enquiries ?? [],
-        transactions: transactions ?? [],
-        invoices: invoices ?? [],
-        plans: plans ?? [],
+        enquiries,
+        transactions,
+        invoices,
+        plans: plans as MarketingPlan[],
       });
       setAuthed(true);
       setAuthFailed(false);
-    } catch (e) {
-      if (e instanceof UnauthorizedError) {
-        sessionStorage.removeItem(ADMIN_KEY_STORAGE);
-        setAuthed(false);
-        setAuthFailed(true);
-      } else {
-        toast.error("Couldn’t reach Supabase — check your env config and that the SQL scripts were run.");
-      }
+    } catch {
+      sessionStorage.removeItem(ADMIN_KEY_STORAGE);
+      setAuthed(false);
+      setAuthFailed(true);
     } finally {
       setLoading(false);
     }
   }, []);
 
   useEffect(() => {
-    if (configured) void loadAll();
-  }, [configured, loadAll]);
+    void loadAll();
+  }, [loadAll]);
 
   const handleUnlock = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -241,12 +248,6 @@ export default function Admin() {
     sessionStorage.removeItem(ADMIN_KEY_STORAGE);
     setAuthed(false);
   }, []);
-
-  if (!configured) {
-    return (
-      <SetupView onReload={loadAll} />
-    );
-  }
 
   if (!authed) {
     return (
@@ -262,43 +263,6 @@ export default function Admin() {
   }
 
   return <Console data={data} loading={loading} onReload={() => void loadAll()} onLock={handleLock} />;
-}
-
-function SetupView({ onReload }: { onReload: () => void }) {
-  return (
-    <div className="grid min-h-screen place-items-center bg-[#f7f5ef] px-4 py-12 text-[#171717]">
-      <div className="w-full max-w-lg">
-        <Card>
-          <CardHeader>
-            <span className="grid h-10 w-10 place-items-center rounded-full bg-[#f1eee7]">
-              <Lock className="h-4 w-4 text-[#1747d1]" />
-            </span>
-            <CardTitle className="mt-4 text-xl">Admin console — setup needed</CardTitle>
-            <CardDescription>
-              Supabase isn’t wired up yet. Add these to <code className="rounded bg-[#f1eee7] px-1.5 py-0.5 text-xs">.env</code> at the repo root, then press reload:
-            </CardDescription>
-          </CardHeader>
-          <CardContent className="grid gap-4 text-sm">
-            <pre className="overflow-x-auto rounded-lg bg-[#171717] p-4 text-xs leading-6 text-[#c8f169]">
-{`VITE_SUPABASE_URL=https://your-project.supabase.co
-VITE_SUPABASE_ANON_KEY=your-anon-key`}
-            </pre>
-            <p className="text-xs leading-5 text-[#171717]/55">
-              Also run <code className="rounded bg-[#f1eee7] px-1.5 py-0.5 text-xs">admin/supabase-setup.sql</code> and{" "}
-              <code className="rounded bg-[#f1eee7] px-1.5 py-0.5 text-xs">admin/supabase-financials.sql</code> in the Supabase
-              SQL editor first (use the same admin key in both).
-            </p>
-            <Button onClick={onReload} className="w-full">
-              <RefreshCw className="h-4 w-4" /> Reload
-            </Button>
-          </CardContent>
-        </Card>
-        <p className="mt-6 text-center text-xs text-[#171717]/45">
-          <Link to="/" className="underline underline-offset-4">Back to site</Link>
-        </p>
-      </div>
-    </div>
-  );
 }
 
 function GateView({
@@ -625,8 +589,7 @@ function FinancesPanel({ transactions, onChanged }: { transactions: Tx[]; onChan
     }
     setSaving(true);
     try {
-      await rpc("add_transaction", {
-        admin_key: adminKey(),
+      await addTransaction({
         kind,
         category: category.trim() || "General",
         description: description.trim(),
@@ -641,7 +604,6 @@ function FinancesPanel({ transactions, onChanged }: { transactions: Tx[]; onChan
       setAmount("");
     } catch (err) {
       toast.error(apiError(err));
-      if (err instanceof UnauthorizedError) onChanged();
     } finally {
       setSaving(false);
     }
@@ -650,12 +612,11 @@ function FinancesPanel({ transactions, onChanged }: { transactions: Tx[]; onChan
   const handleDelete = async (tx: Tx) => {
     if (!window.confirm(`Delete "${tx.description}" (${money(tx.amount, tx.currency)})?`)) return;
     try {
-      await rpc("delete_transaction", { admin_key: adminKey(), tid: tx.id });
+      await deleteTransaction(tx.id);
       toast.success("Transaction deleted");
       onChanged();
     } catch (err) {
       toast.error(apiError(err));
-      if (err instanceof UnauthorizedError) onChanged();
     }
   };
 
@@ -804,14 +765,8 @@ function InvoicesPanel({ invoices, onChanged }: { invoices: Invoice[]; onChanged
   const [dueDate, setDueDate] = useState("");
   const [saving, setSaving] = useState(false);
 
-  const intasendReady = isIntaSendConfigured();
-
   const handleCreate = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    if (!intasendReady) {
-      toast.error("IntaSend isn’t configured yet — add VITE_INTASEND_PUBLISHABLE_KEY to .env.");
-      return;
-    }
     const amt = Number(amount);
     if (!amt || amt <= 0) {
       toast.error("Enter an amount greater than 0.");
@@ -825,18 +780,7 @@ function InvoicesPanel({ invoices, onChanged }: { invoices: Invoice[]; onChanged
     setSaving(true);
     try {
       const names = name.split(/\s+/);
-      const link = await createCheckoutLink({
-        invoiceNo,
-        amount: amt,
-        currency,
-        description: description.trim() || "Website project",
-        email: clientEmail.trim() || undefined,
-        phone: clientPhone.trim() || undefined,
-        firstName: names[0],
-        lastName: names.slice(1).join(" ") || names[0],
-      });
-      await rpc("store_invoice", {
-        admin_key: adminKey(),
+      await storeInvoice({
         invoice_no: invoiceNo,
         client_name: name,
         client_email: clientEmail.trim() || null,
@@ -845,11 +789,10 @@ function InvoicesPanel({ invoices, onChanged }: { invoices: Invoice[]; onChanged
         amount: amt,
         currency,
         due_date: dueDate || null,
-        payment_url: link.url,
-        intasend_ref: link.ref,
+        payment_url: "",
+        intasend_ref: null,
       });
-      toast.success("Invoice created — payment link ready.");
-      window.open(link.url, "_blank", "noopener");
+      toast.success("Invoice created.");
       onChanged();
       setClientName("");
       setClientEmail("");
@@ -860,7 +803,6 @@ function InvoicesPanel({ invoices, onChanged }: { invoices: Invoice[]; onChanged
       setInvoiceNo(newInvoiceNo());
     } catch (err) {
       toast.error(apiError(err));
-      if (err instanceof UnauthorizedError) onChanged();
     } finally {
       setSaving(false);
     }
@@ -868,31 +810,23 @@ function InvoicesPanel({ invoices, onChanged }: { invoices: Invoice[]; onChanged
 
   const handleMarkPaid = async (inv: Invoice) => {
     try {
-      await rpc("update_invoice_status", { admin_key: adminKey(), iid: inv.id, nstatus: "paid" });
+      await updateInvoiceStatus(inv.id, "paid");
       toast.success(`${inv.invoice_no} marked as paid`);
       onChanged();
     } catch (err) {
       toast.error(apiError(err));
-      if (err instanceof UnauthorizedError) onChanged();
     }
   };
 
   const handleDelete = async (inv: Invoice) => {
     if (!window.confirm(`Delete invoice ${inv.invoice_no} (${money(inv.amount, inv.currency)})?`)) return;
     try {
-      await rpc("delete_invoice", { admin_key: adminKey(), iid: inv.id });
+      await deleteInvoice(inv.id);
       toast.success("Invoice deleted");
       onChanged();
     } catch (err) {
       toast.error(apiError(err));
-      if (err instanceof UnauthorizedError) onChanged();
     }
-  };
-
-  const whatsappHref = (inv: Invoice) => {
-    const phone = inv.client_phone?.replace(/\D/g, "") ?? "";
-    const text = `Hi ${inv.client_name}, here is your payment link for invoice ${inv.invoice_no} (${money(inv.amount, inv.currency)}): ${inv.payment_url}`;
-    return `https://wa.me/${phone}?text=${encodeURIComponent(text)}`;
   };
 
   return (
@@ -903,20 +837,14 @@ function InvoicesPanel({ invoices, onChanged }: { invoices: Invoice[]; onChanged
         <StatCard icon={<Check className="h-4 w-4 text-[#c8f169]" />} label="Paid" value={invoices.filter((i) => i.status === "paid").length} />
       </div>
 
-      <Card className={intasendReady ? "" : "border-red-300"}>
+      <Card>
         <CardHeader>
           <CardTitle>Create invoice</CardTitle>
           <CardDescription>
-            Generates an IntaSend payment link the client can pay online — you’ll get the money straight into your account.
+            Record an invoice and track its payment status locally.
           </CardDescription>
         </CardHeader>
         <CardContent>
-          {!intasendReady && (
-            <p className="mb-4 rounded-lg bg-red-50 px-3 py-2 text-xs font-medium text-red-700 dark:bg-red-950">
-              IntaSend not configured — add <code>VITE_INTASEND_PUBLISHABLE_KEY</code> (and optionally{" "}
-              <code>VITE_INTASEND_CHECKOUT_URL</code> for sandbox) to <code>.env</code>.
-            </p>
-          )}
           <form onSubmit={handleCreate} className="grid gap-4">
             <div className="grid gap-5 sm:grid-cols-2">
               <div className="grid gap-2">
@@ -1013,25 +941,6 @@ function InvoicesPanel({ invoices, onChanged }: { invoices: Invoice[]; onChanged
                       </TableCell>
                       <TableCell>
                         <div className="flex flex-wrap gap-1">
-                          <Button variant="outline" size="sm" className="h-7 px-2 text-xs" onClick={() => window.open(inv.payment_url, "_blank", "noopener")}>
-                            <ExternalLink className="h-3.5 w-3.5" /> Open
-                          </Button>
-                          <Button
-                            variant="outline"
-                            size="sm"
-                            className="h-7 px-2 text-xs"
-                            onClick={() => {
-                              void navigator.clipboard.writeText(inv.payment_url);
-                              toast.success("Payment link copied");
-                            }}
-                          >
-                            <Copy className="h-3.5 w-3.5" /> Copy
-                          </Button>
-                          {inv.client_phone && (
-                            <Button variant="outline" size="sm" className="h-7 px-2 text-xs" onClick={() => window.open(whatsappHref(inv), "_blank", "noopener")}>
-                              <MessageCircle className="h-3.5 w-3.5" /> WhatsApp
-                            </Button>
-                          )}
                           {inv.status !== "paid" && (
                             <Button variant="outline" size="sm" className="h-7 px-2 text-xs" onClick={() => void handleMarkPaid(inv)}>
                               <Check className="h-3.5 w-3.5" /> Paid
@@ -1084,8 +993,7 @@ function MarketingPanel({ plans, onChanged }: { plans: Plan[]; onChanged: () => 
     }
     setSaving(true);
     try {
-      await rpc("add_marketing_plan", {
-        admin_key: adminKey(),
+      await addMarketingPlan({
         channel,
         title: title.trim(),
         description: description.trim(),
@@ -1100,7 +1008,6 @@ function MarketingPanel({ plans, onChanged }: { plans: Plan[]; onChanged: () => 
       setStartDate("");
     } catch (err) {
       toast.error(apiError(err));
-      if (err instanceof UnauthorizedError) onChanged();
     } finally {
       setSaving(false);
     }
@@ -1109,23 +1016,21 @@ function MarketingPanel({ plans, onChanged }: { plans: Plan[]; onChanged: () => 
   const handleStatus = async (plan: Plan, status: PlanStatus) => {
     if (status === plan.status) return;
     try {
-      await rpc("update_marketing_status", { admin_key: adminKey(), pid: plan.id, nstatus: status });
+      await updateMarketingStatus(plan.id, status);
       onChanged();
     } catch (err) {
       toast.error(apiError(err));
-      if (err instanceof UnauthorizedError) onChanged();
     }
   };
 
   const handleDelete = async (plan: Plan) => {
     if (!window.confirm(`Delete plan "${plan.title}"?`)) return;
     try {
-      await rpc("delete_marketing_plan", { admin_key: adminKey(), pid: plan.id });
+      await deleteMarketingPlan(plan.id);
       toast.success("Plan deleted");
       onChanged();
     } catch (err) {
       toast.error(apiError(err));
-      if (err instanceof UnauthorizedError) onChanged();
     }
   };
 

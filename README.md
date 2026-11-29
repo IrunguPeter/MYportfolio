@@ -10,23 +10,41 @@ A conversion-focused website for DevStudio, a Kenya-based web studio helping fre
 - Tailwind CSS
 - Wouter
 - Lucide icons
+- Express + SQLite (sql.js)
 
 ## Development
 
+Two servers run in parallel:
+
 ```bash
-pnpm install
-pnpm dev
+npm install
+
+# Terminal 1 — frontend dev server (Vite on :3000, proxies /api to :3001)
+npm run dev
+
+# Terminal 2 — Express + SQLite API server (on :3001)
+npm run server
 ```
 
 ## Build
 
 ```bash
-pnpm check
-pnpm build
+npm run build     # Vite build → dist/public
+npm start         # Express serves API + static frontend on :3001
 ```
 
-The site includes a responsive homepage, generated website mockups, Launch/Sell/Scale service structure, FAQ accordion, enquiry form success state, WhatsApp CTA, and a favicon-ready DevStudio logo mark.
+## Stack summary
+
+| Layer | Tech |
+|-------|------|
+| Frontend | React 19, Vite, Tailwind CSS, Wouter, shadcn/ui-style Radix primitives |
+| Backend | Express (Node) |
+| Database | SQLite (sql.js, pure JS — no native compile, persists to `server/database.sqlite`) |
+| Auth | Session-based admin key for `/admin` |
+| Payments | Local invoice tracking (no external provider) |
 
 ## Admin workspace
 
-Open `/admin` to edit the business description and starting prices, and to review enquiries submitted by visitors. The workspace uses Supabase for shared storage, row-level security, and passwordless magic-link authentication for `irungupeter204@gmail.com`.
+Open `/admin` to manage enquiries, finances, invoices, and marketing plans. All data is stored locally in SQLite — no Supabase, no external database, no email wiring. Everything works within the app.
+
+The site includes a responsive homepage, generated website mockups, Launch/Sell/Scale service structure, FAQ accordion, enquiry form success state, WhatsApp CTA, and a favicon-ready DevStudio logo mark.

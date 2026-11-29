@@ -18,7 +18,7 @@ import {
   Zap,
 } from "lucide-react";
 import { toast } from "sonner";
-import { insertEnquiry, isSupabaseConfigured } from "../lib/supabase";
+import { submitEnquiry } from "../lib/api";
 
 const WHATSAPP_URL =
   "https://wa.me/254791555419?text=" +
@@ -183,15 +183,10 @@ export default function Home() {
       message: field("message"),
     };
 
-    if (!isSupabaseConfigured()) {
-      window.location.href = enquiryWhatsAppUrl(fields);
-      return;
-    }
-
     setFormError(null);
     setSubmitting(true);
     try {
-      await insertEnquiry({
+      await submitEnquiry({
         name: fields.name,
         email: fields.email,
         project_type: fields.project,
@@ -203,7 +198,9 @@ export default function Home() {
       toast.success("Message received — we’ll be in touch within 24 hours.");
     } catch (error) {
       console.error("Enquiry failed:", error);
-      window.location.href = enquiryWhatsAppUrl(fields);
+      setFormError(
+        error instanceof Error ? error.message : "Could not send message. Try again."
+      );
     } finally {
       setSubmitting(false);
     }
