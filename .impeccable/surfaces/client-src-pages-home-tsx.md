@@ -2,18 +2,20 @@
 version: 1
 slug: "client-src-pages-home-tsx"
 primary_target: "client/src/pages/Home.tsx"
-related_targets: []
+related_targets:
+  - "client/src/pages/Pricing.tsx"
+  - "client/src/pages/NotFound.tsx"
 ---
 
 ## Direction contract
-THESIS: Make a simple, conversion-first studio site that feels editorial without losing clarity. Refuse the generic SaaS card grid - let the layout breathe with considered type and clear hierarchy. Keep the focus on the offer and getting to contact/WhatsApp.
+THESIS: A well-kept Nairobi shopfront as the studio's visual system: every offer is on the shelf, every price is on a tag, every result is in the window. Refuse the generic studio hero-plus-card-grid; make the business visibly open and accountable.
 
-OWN-WORLD: Raygun/surf-zine inspired editorial layout with considered collisions and breathing room. Cream/soft paper ground (#F7F5EF or warmer) with strategic use of a bold accent (cobalt #1747D1, lime #C8F169) for CTAs. Black text for legibility. Not full bleed chaos - controlled tension.
+OWN-WORLD: Duka shopfront: deep bottle-green painted metal, cream wall, marigold price tags, coral sale stamps, ink. Corrugated shutter lines, shelf edges, kraft paper, receipt stock, punched tags. Anybody for signboard display, Public Sans for reading, JetBrains Mono for prices and job numbers. Straight sign edges, restrained rounding, offset paper shadows.
 
-STORY: A visitor lands and immediately knows DevStudio builds websites for Kenyan businesses to get discovered, trusted and paid. They see clear packages, proof, and a single obvious next action to get a quote/WhatsApp.
+STORY: A visitor sees a studio that is open for work, knows what it sells, what it costs, and what it has delivered. They trust the specificity and open a job card through the short form or WhatsApp.
 
-FIRST VIEWPORT: Hero with strong, decisive headline (outcome-focused). One primary CTA (Get a free estimate/Start a project) front and center, secondary subtle link. Minimal chrome, clear value prop. Showcase one strong visual element (mockup) but keep it simple.
+FIRST VIEWPORT: A full-width shopfront elevation: signboard headline "Your next customer is already looking." with the studio name and open-hours bar; a glass display window showing a synthetic client site behind a browser frame, a marigold price tag for Launch, and a compact "Open a job card" form with name, WhatsApp/email and what they need. Navigation is painted sign lettering on the awning; the primary action sits inside the form, not as a distant link.
 
-FORM: Chosen form from seed - Raygun layout desk: controlled column collisions that create energy without sacrificing readability. Keep line lengths readable, CTAs obvious and high-contrast. Don't overdo overlapping text.
+FORM: The Shopfront, position 1 on my ordered list; seed:4f3b13d2c2f65b6c.
 
 FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance.
