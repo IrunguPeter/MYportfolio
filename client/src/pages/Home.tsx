@@ -1,42 +1,46 @@
 import { useState } from "react";
-import { ArrowUpRight, Check, ChevronDown, CircleArrowUp, Code2, Compass, Layers3, Menu, MoveRight, X } from "lucide-react";
+import { ArrowUpRight, Check, ChevronDown, CircleArrowUp, Code2, Compass, Layers3, Mail, Menu, MoveRight, Phone, X } from "lucide-react";
 import { submitEnquiry } from "../lib/api";
+import { EMAIL, PHONE_DISPLAY, WHATSAPP_NUMBER } from "../lib/site-content";
+
+const phoneHref = `tel:+${WHATSAPP_NUMBER}`;
 
 const navItems = [
   { label: "Work", href: "#work" },
   { label: "Services", href: "#services" },
   { label: "Process", href: "#process" },
   { label: "About", href: "#about" },
+  { label: "Pricing", href: "/pricing" },
 ];
 
 const projects = [
   {
     number: "01",
-    type: "DTC / E-COMMERCE",
+    type: "CONCEPT / E-COMMERCE",
     title: "A sharper storefront for a sharper product.",
-    detail: "Reframed a crowded skincare brand around one hero ritual, clearer proof, and a faster path to purchase.",
-    result: "+41%",
-    label: "conversion rate",
+    detail: "Concept direction: focus a skincare range around one hero ritual, clearer product proof, and a direct path to purchase.",
+    result: "Concept",
+    label: "self-initiated direction",
     className: "project-lime",
     visual: <div className="storefront-visual"><span className="storefront-bar" /><div className="bottle bottle-one" /><div className="bottle bottle-two" /><div className="sun-disc" /></div>,
   },
   {
     number: "02",
-    type: "B2B / SOFTWARE",
+    type: "CONCEPT / SOFTWARE",
     title: "Making complex software feel obvious.",
-    detail: "Turned a technical workflow platform into a confident sales story for operators, not engineers.",
-    result: "2.4×",
-    label: "more qualified demos",
+    detail: "Concept direction: turn a technical workflow into a confident story that operators can scan and understand.",
+    result: "Concept",
+    label: "self-initiated direction",
     className: "project-ink",
     visual: <div className="dashboard-visual"><div className="dash-top" /><div className="dash-grid"><span /><span /><span /><span /><span /><span /></div><div className="dash-line" /></div>,
   },
   {
     number: "03",
-    type: "PERSONAL BRAND",
+    type: "CONCEPT / PERSONAL BRAND",
     title: "A point of view people remember.",
-    detail: "Built a focused editorial home for a fractional CMO with a clear offer and a memorable voice.",
-    result: "3 wks",
-    label: "from brief to launch",
+    detail: "Concept direction: give an independent strategist an editorial home, a clear offer, and a memorable voice.",
+    result: "Concept",
+    label: "self-initiated direction",
     className: "project-sand",
     visual: <div className="editorial-visual"><div className="editorial-word">MAKE<br /><em>NOISE</em></div><div className="editorial-stamp">/ 2026</div></div>,
   },
@@ -52,7 +56,7 @@ const services = [
 const faqs = [
   ["What kind of clients do you work with?", "I partner with ambitious founders and lean teams who have a real offer, a high bar, and no appetite for generic work."],
   ["Do you work with existing brands?", "Absolutely. A clear refresh can be more powerful than a clean slate when the underlying business is already strong."],
-  ["How long does a typical project take?", "Most focused launches take 3–6 weeks, depending on the depth of strategy, content, and development involved."],
+  ["How long does a typical project take?", "Most projects take 10–14 days, depending on scope and feedback."],
 ];
 
 export default function Home() {
@@ -89,10 +93,10 @@ export default function Home() {
   return (
     <div className="site-shell">
       <header className="site-header">
-        <a className="wordmark" href="#top" aria-label="ClientForge home"><span className="wordmark-mark">+</span> clientforge</a>
+        <a className="wordmark" href="#top" aria-label="DevStudio home"><span className="wordmark-mark">+</span> DevStudio</a>
         <nav className={menuOpen ? "main-nav is-open" : "main-nav"} aria-label="Primary navigation">
           {navItems.map((item) => <a key={item.href} href={item.href} onClick={() => setMenuOpen(false)}>{item.label}</a>)}
-          <a className="nav-cta" href="#contact" onClick={() => setMenuOpen(false)}>Start a project <ArrowUpRight size={16} /></a>
+          <a className="nav-cta" href={phoneHref} onClick={() => setMenuOpen(false)}>Call Peter <Phone size={16} /></a>
         </nav>
         <button className="menu-toggle" onClick={() => setMenuOpen(!menuOpen)} aria-label={menuOpen ? "Close menu" : "Open menu"} aria-expanded={menuOpen}>{menuOpen ? <X /> : <Menu />}</button>
       </header>
@@ -103,8 +107,12 @@ export default function Home() {
           <div className="hero-layout">
             <h1>Make your<br /><span>website</span> do<br />more.</h1>
             <div className="hero-aside">
-              <p className="hero-lede">I help ambitious brands turn their best ideas into digital experiences that attract attention, earn trust, and move the numbers.</p>
-              <div className="hero-actions"><a className="button button-primary" href="#contact">Tell me what you’re building <ArrowUpRight size={17} /></a><a className="text-link" href="#work">See selected work <MoveRight size={17} /></a></div>
+              <p className="hero-lede">I build clear, mobile-first websites and online stores for Kenyan freelancers, creators, and small businesses — so customers can find you, trust you, and take the next step.</p>
+              <div className="hero-actions">
+                <a className="button button-primary" href={phoneHref}><Phone size={17} />Call {PHONE_DISPLAY}</a>
+                <a className="button button-secondary" href={`mailto:${EMAIL}`}><Mail size={17} />Email {EMAIL}</a>
+                <a className="text-link" href="#work">See concept work <MoveRight size={17} /></a>
+              </div>
             </div>
           </div>
           <div className="hero-bottom"><span>Scroll to explore</span><span className="scroll-line" /><span>01 / 06</span></div>
@@ -114,7 +122,7 @@ export default function Home() {
         <section className="signal-strip"><div><strong>Not just a pretty homepage.</strong><span>Clear positioning. Better decisions. Measurable momentum.</span></div><span className="signal-arrow">↘</span></section>
 
         <section id="work" className="section-pad work-section">
-          <div className="section-intro"><span className="eyebrow">Selected work / 2023—26</span><h2>Good work should<br /><em>change something.</em></h2><p>Here are a few times design, words, and code came together to make a business easier to choose.</p></div>
+          <div className="section-intro"><span className="eyebrow">Self-initiated concepts / 2026</span><h2>Good work should<br /><em>change something.</em></h2><p>These concept projects show how I approach real business challenges. They are not client work, and no performance results are claimed.</p></div>
           <div className="projects-list">{projects.map((project) => <article className={`project-card ${project.className}`} key={project.number}><div className="project-copy"><div className="project-meta"><span>{project.number}</span><span>{project.type}</span></div><h3>{project.title}</h3><p>{project.detail}</p><div className="project-result"><strong>{project.result}</strong><span>{project.label}</span></div><a className="project-link" href="#contact" aria-label={`Discuss a project like ${project.title}`}>Discuss a project <ArrowUpRight size={17} /></a></div><div className="project-visual" aria-hidden="true">{project.visual}</div></article>)}</div>
         </section>
 
@@ -127,15 +135,35 @@ export default function Home() {
             <img className="about-photo" src="/assets/peter-about.jpg" alt="Peter standing outdoors in front of a building" />
             <span className="portrait-caption">The human<br />behind the pixels ↗</span>
           </div>
-          <div className="about-copy"><span className="eyebrow">A little about me</span><h2>Small by design.<br /><em>Big on intent.</em></h2><p>I’m Peter, an independent web developer and creative partner for people building something worth talking about.</p><p>I bring strategy, design, and development under one roof — which means fewer handoffs, better questions, and a final product that actually sounds like you.</p><div className="about-facts"><span><strong>08+</strong> years online</span><span><strong>24</strong> launches shipped</span><span><strong>∞</strong> tabs open</span></div></div>
+          <div className="about-copy"><span className="eyebrow">A little about me</span><h2>Small by design.<br /><em>Big on intent.</em></h2><p>I’m Peter, a Nairobi-based web developer helping Kenyan freelancers, creators, and small businesses build a clearer online presence.</p><p>I bring strategy, design, and development together, and work directly with you from the first brief through launch.</p><div className="about-facts"><span><strong>Nairobi</strong> based in Kenya</span><span><strong>Fixed</strong> KSh package pricing</span><span><strong>7–14</strong> days for Launch</span></div></div>
         </section>
 
         <section className="faq-section section-pad"><div className="section-intro compact"><span className="eyebrow">Before we start</span><h2>The useful<br /><em>fine print.</em></h2></div><div className="faq-list">{faqs.map(([question, answer], index) => <div className={`faq-item ${openFaq === index ? "is-open" : ""}`} key={question}><button onClick={() => setOpenFaq(openFaq === index ? null : index)} aria-expanded={openFaq === index}><span>{question}</span><ChevronDown size={19} /></button>{openFaq === index && <p>{answer}</p>}</div>)}</div></section>
 
-        <section id="contact" className="contact-section section-pad"><div className="contact-heading"><span className="eyebrow">Have a good one?</span><h2>Let’s make it<br /><em>matter.</em></h2><p>Tell me a little about what you’re building. I’ll get back to you within two working days.</p><a className="email-link" href="mailto:hello@clientforge.studio">hello@clientforge.studio <ArrowUpRight size={20} /></a></div><form className="contact-form" onSubmit={handleSubmit}><label>Your name<input name="name" required placeholder="Jane Smith" /></label><label>Work email<input name="email" required type="email" placeholder="jane@company.com" /></label><label>What are we making?<textarea name="project_type" required rows={4} placeholder="A new site, a sharper story, a better way to sell..." /></label><label>Additional details<textarea name="message" rows={3} placeholder="Anything else I should know..." /></label><button className="button button-primary button-submit" type="submit" disabled={submitting}>{submitted ? <><Check size={17} /> Message received</> : submitting ? <>Sending...</> : <>Send the brief <ArrowUpRight size={17} /></>}</button>{submitted && <p className="form-note">Thanks — I’ll be in touch shortly.</p>}{submitError && <p className="form-note" role="alert">{submitError}</p>}</form></section>
+        <section id="contact" className="contact-section section-pad">
+          <div className="contact-heading">
+            <span className="eyebrow">Have a project in mind?</span>
+            <h2>Let’s make it<br /><em>matter.</em></h2>
+            <p>To get started, call or email me with a little about your project. I’ll reply within 24 hours.</p>
+            <div className="contact-direct-actions">
+              <a className="button button-primary" href={phoneHref}><Phone size={17} />Call {PHONE_DISPLAY}</a>
+              <a className="button button-secondary" href={`mailto:${EMAIL}`}><Mail size={17} />Email {EMAIL}</a>
+            </div>
+          </div>
+          <form className="contact-form" onSubmit={handleSubmit}>
+            <p className="form-intro">Or send a written project brief:</p>
+            <label>Your name<input name="name" required placeholder="Jane Smith" /></label>
+            <label>Work email<input name="email" required type="email" placeholder="jane@company.com" /></label>
+            <label>What are we making?<textarea name="project_type" required rows={4} placeholder="A new site, a sharper story, a better way to sell..." /></label>
+            <label>Additional details<textarea name="message" rows={3} placeholder="Anything else I should know..." /></label>
+            <button className="button button-primary button-submit" type="submit" disabled={submitting}>{submitted ? <><Check size={17} /> Message received</> : submitting ? <>Sending...</> : <>Send the brief <ArrowUpRight size={17} /></>}</button>
+            {submitted && <p className="form-note">Thanks — I’ll be in touch shortly.</p>}
+            {submitError && <p className="form-note" role="alert">{submitError}</p>}
+          </form>
+        </section>
       </main>
 
-      <footer className="site-footer"><a className="wordmark" href="#top"><span className="wordmark-mark">+</span> clientforge</a><span>© 2026 ClientForge. Built with intent.</span><div className="footer-links"><a href="mailto:hello@clientforge.studio">Email</a></div></footer>
+      <footer className="site-footer"><a className="wordmark" href="#top"><span className="wordmark-mark">+</span> DevStudio</a><span>© 2026 DevStudio. Nairobi, Kenya.</span><div className="footer-links"><a href={phoneHref}>Call {PHONE_DISPLAY}</a><a href={`mailto:${EMAIL}`}>Email</a></div></footer>
     </div>
   );
 }

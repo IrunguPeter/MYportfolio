@@ -205,7 +205,7 @@ async function startServer() {
       try {
         const resend = new Resend(apiKey);
         await resend.emails.send({
-          from: process.env.RESEND_FROM || "ClientForge <onboarding@resend.dev>",
+          from: process.env.RESEND_FROM || "DevStudio <onboarding@resend.dev>",
           to: process.env.CONTACT_RECIPIENT || "irungupeter204@gmail.com",
           replyTo: email,
           subject: `New project enquiry from ${escapeHtml(name)}`,

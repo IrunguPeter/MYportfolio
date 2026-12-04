@@ -27,7 +27,7 @@ async function sendEnquiryEmail(payload: {
 
   const resend = new Resend(apiKey);
   return resend.emails.send({
-    from: process.env.RESEND_FROM || "ClientForge <onboarding@resend.dev>",
+    from: process.env.RESEND_FROM || "DevStudio <onboarding@resend.dev>",
     to: process.env.CONTACT_RECIPIENT || "irungupeter204@gmail.com",
     replyTo: payload.email,
     subject: `New project enquiry from ${payload.name}`,
