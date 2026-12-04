@@ -6,7 +6,7 @@
  * DELETE   — delete a plan (query: ?id=...)
  */
 
-import { getDb, saveDb, allRows, uuid, nowIso } from "./db";
+import { getDb, saveDb, allRows, uuid, nowIso } from "./db.js";
 
 export default async function handler(req: any, res: any) {
   const db = await getDb();

@@ -78,16 +78,6 @@ type TabValue = "enquiries" | "finances" | "invoices" | "marketing";
 type Channel = "youtube" | "tiktok" | "instagram";
 type PlanStatus = "planned" | "running" | "done";
 
-interface Enquiry {
-  id: string;
-  created_at: string;
-  name: string;
-  email: string;
-  project_type: string;
-  budget: string;
-  message: string;
-}
-
 interface Tx {
   id: string;
   created_at: string;
@@ -97,22 +87,6 @@ interface Tx {
   amount: number;
   currency: string;
   tx_date: string;
-}
-
-interface Invoice {
-  id: string;
-  created_at: string;
-  invoice_no: string;
-  client_name: string;
-  client_email: string | null;
-  client_phone: string | null;
-  description: string;
-  amount: number;
-  currency: string;
-  due_date: string | null;
-  status: "pending" | "paid";
-  payment_url: string;
-  intasend_ref: string | null;
 }
 
 interface Plan {

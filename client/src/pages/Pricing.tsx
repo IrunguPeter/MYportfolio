@@ -1,198 +1,454 @@
-import { ArrowLeft, ArrowUpRight, Check, MessageCircle } from "lucide-react";
-import { Link } from "wouter";
+import {
+  ArrowLeft,
+  ArrowUpRight,
+  Check,
+  Clock3,
+  Globe2,
+  MessageCircle,
+  Minus,
+  ReceiptText,
+} from "lucide-react";
+import { motion } from "framer-motion";
+import JobCardForm from "../components/public/JobCardForm";
+import { SiteFooter, SiteHeader, WhatsAppFab } from "../components/public/ShopChrome";
+import { launchLite, packages, processSteps, whatsappLink, WHATSAPP_URL } from "../lib/site-content";
+import { reveal, staggerContainer, staggerItem, hoverLift } from "../lib/motion";
 
-const WHATSAPP_URL =
-  "https://wa.me/254791555419?text=" +
-  encodeURIComponent("Hi DevStudio — I’d like a quote for a website package. Can we talk?");
-
-const lite = {
-  name: "Launch Lite",
-  price: "18,000",
-  description:
-    "A sharp one-page site for freelancers and small offers — enough to look credible, take WhatsApp enquiries, and upgrade later.",
-  features: [
-    "1 focused page",
-    "Mobile-first design",
-    "WhatsApp + contact CTA",
-    "Basic SEO + share preview",
-    "5–7 day turnaround",
-    "Credit toward Launch if you upgrade within 60 days",
-  ],
-  waText: "Hi DevStudio — I’m interested in Launch Lite (from KSh 18,000).",
-};
-
-const packages = [
+const ratePackages = [
   {
-    label: "For getting started",
-    name: "Launch",
-    price: "25,000",
-    description: "A polished online home for your personal brand, service, or small business.",
-    features: ["Up to 5 pages", "Mobile-first design", "WhatsApp + contact links", "Basic SEO setup", "7–14 day turnaround"],
-    accent: "paper",
-    waText: "Hi DevStudio — I’m interested in the Launch package (from KSh 25,000).",
+    id: "lite",
+    name: launchLite.name,
+    fit: "One sharp page",
+    price: launchLite.price,
+    summary: launchLite.summary,
+    includes: launchLite.includes,
+    waText: launchLite.waText,
+    tone: "paper",
   },
+  ...packages.map((item) => ({
+    id: item.id,
+    name: item.name,
+    fit: item.fit,
+    price: item.price,
+    summary: item.summary,
+    includes: item.includes,
+    waText: item.waText,
+    tone: item.tone,
+  })),
+];
+
+const inTheBox: Array<{
+  label: string;
+  values: [string | boolean, string | boolean, string | boolean, string | boolean];
+}> = [
+  { label: "Pages", values: ["1 focused page", "Up to 5 pages", "Catalogue + up to 5", "Custom"] },
+  { label: "Mobile-first design", values: [true, true, true, true] },
+  { label: "WhatsApp + contact form", values: [true, true, true, true] },
+  { label: "Basic SEO + share preview", values: [true, true, true, true] },
+  { label: "Domain connection", values: [false, true, true, true] },
+  { label: "M-Pesa payments", values: [false, "Quoted", true, true] },
+  { label: "Order or booking flow", values: [false, false, true, true] },
+  { label: "Dashboards, POS, portals", values: [false, false, false, true] },
+  { label: "Launch support + handover", values: [false, true, true, true] },
   {
-    label: "Most popular",
-    name: "Sell",
-    price: "70,000",
-    description: "A storefront that helps customers browse, pay, book, and come back.",
-    features: ["Everything in Launch", "Product or service catalog", "M-Pesa payment setup", "Order or booking flow", "Launch training + support"],
-    accent: "cobalt",
-    waText: "Hi DevStudio — I’m interested in the Sell package (from KSh 70,000).",
-  },
-  {
-    label: "For bigger ideas",
-    name: "Scale",
-    price: "100,000",
-    description: "Custom digital tools for the way your team actually works.",
-    features: ["Custom functionality", "Dashboards or POS", "Memberships or portals", "API integrations", "Tailored delivery plan"],
-    accent: "ink",
-    waText: "Hi DevStudio — I’m interested in the Scale package (from KSh 100,000).",
+    label: "Typical turnaround",
+    values: ["5–7 days", "7–14 days", "Quoted after scope", "Tailored plan"],
   },
 ];
 
-function Logo() {
-  return (
-    <Link href="/" className="group flex items-center gap-2.5" aria-label="DevStudio home">
-      <img src="/logo-mark.svg" alt="" className="h-9 w-9 rounded-xl shadow-[0_6px_14px_rgba(23,71,209,0.22)] transition-transform duration-200 group-hover:-rotate-6" />
-      <span className="text-[15px] font-semibold tracking-[-0.03em] text-[#171717]">DevStudio<span className="text-[#1747d1]">.</span></span>
-    </Link>
-  );
-}
+const toneStyles = {
+  paper: {
+    card: "bg-paper text-ink",
+    muted: "text-ink/55",
+    rule: "border-ink/20",
+    check: "text-green",
+    primary: "btn btn-tag w-full",
+    secondary: "border-ink/30 text-ink hover:bg-ink/5",
+  },
+  green: {
+    card: "bg-green text-cream",
+    muted: "text-cream/60",
+    rule: "border-cream/20",
+    check: "text-marigold",
+    primary: "btn btn-cream w-full",
+    secondary: "border-cream/40 text-cream hover:bg-cream/10",
+  },
+  marigold: {
+    card: "bg-ink text-cream",
+    muted: "text-cream/60",
+    rule: "border-cream/20",
+    check: "text-marigold",
+    primary: "btn btn-cream w-full",
+    secondary: "border-cream/40 text-cream hover:bg-cream/10",
+  },
+} as const;
 
 export default function Pricing() {
   return (
-    <div className="min-h-screen overflow-hidden bg-[#f7f5ef] text-[#171717] selection:bg-[#c8f169] selection:text-[#171717]">
-      <div className="pointer-events-none fixed inset-0 z-50 opacity-[0.035] noise" />
-      <header className="relative z-40 border-b border-[#171717]/10 bg-[#f7f5ef]/90 backdrop-blur-xl">
-        <nav className="container flex h-[76px] items-center justify-between" aria-label="Pricing navigation">
-          <Logo />
-          <div className="hidden items-center gap-8 md:flex">
-            <Link href="/#work" className="nav-link">Work</Link>
-            <Link href="/#services" className="nav-link">Services</Link>
-            <Link href="/pricing" className="nav-link text-[#1747d1]">Pricing</Link>
-            <Link href="/#about" className="nav-link">About</Link>
-          </div>
-          <div className="flex items-center gap-3">
-            <a
-              href={WHATSAPP_URL}
-              target="_blank"
-              rel="noreferrer"
-              className="hidden items-center gap-2 rounded-full border border-[#171717]/15 px-4 py-2.5 text-[13px] font-semibold text-[#171717] transition hover:border-[#1747d1] hover:text-[#1747d1] sm:inline-flex"
-            >
-              <MessageCircle className="h-4 w-4" /> WhatsApp
-            </a>
-            <Link href="/#contact" className="group inline-flex items-center gap-2 rounded-full bg-[#171717] px-4 py-2.5 text-[13px] font-semibold text-white transition hover:bg-[#1747d1]">
-              Get a free estimate <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-            </Link>
-          </div>
-        </nav>
-      </header>
+    <div className="min-h-screen overflow-x-hidden bg-cream text-ink">
+      <SiteHeader current="pricing" />
+      <div className="pointer-events-none fixed inset-0 z-[60] grain" aria-hidden="true" />
 
-      <main>
-        <section className="container pb-14 pt-20 sm:pb-20 sm:pt-28">
-          <Link href="/" className="mb-10 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-[#1747d1] transition hover:gap-3">
-            <ArrowLeft className="h-4 w-4" /> Back to home
-          </Link>
-          <div className="max-w-[780px]">
-            <p className="eyebrow">Straightforward pricing / Kenya-first</p>
-            <h1 className="mt-5 font-display text-[clamp(3.5rem,8vw,7.5rem)] font-medium leading-[0.86] tracking-[-0.075em]">A clear price for<br /><span className="text-[#1747d1]">your next move.</span></h1>
-            <p className="mt-8 max-w-[570px] text-lg leading-8 text-[#171717]/65">
-              Start light with Launch Lite, or choose a full package. Every project is quoted in KSh, with USD pricing
-              available for international clients.
+      <main id="main">
+        {/* Rate card hero */}
+        <motion.section
+          className="relative overflow-hidden bg-green text-cream grain"
+          variants={reveal}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.1 }}
+        >
+          <div className="pointer-events-none absolute inset-0 pegboard opacity-40" aria-hidden="true" />
+          <div className="container relative grid gap-12 py-12 lg:grid-cols-[1.08fr_0.92fr] lg:items-center lg:py-16">
+            <motion.div variants={staggerContainer} className="animate-in">
+              <a
+                href="/"
+                className="inline-flex items-center gap-2 py-2 font-mono text-[9px] font-bold uppercase tracking-[0.14em] text-cream/55 transition-colors hover:text-marigold"
+              >
+                <ArrowLeft className="h-3.5 w-3.5" /> Back to the shopfront
+              </a>
+              <motion.h1 variants={staggerItem} className="display mt-6 max-w-[620px] text-[clamp(2.7rem,5.6vw,5.2rem)]">
+                The price is
+                <br />
+                on the <span className="text-marigold">tag.</span>
+              </motion.h1>
+              <motion.p variants={staggerItem} className="mt-6 max-w-[500px] text-[15px] leading-7 text-cream/70 sm:text-[17px]">
+                Start with a single sharp page, or open a full shop. Every package is quoted in KSh, scoped in
+                writing, and confirmed before a deposit.
+              </motion.p>
+              <motion.div variants={staggerItem} className="mt-8 flex flex-wrap gap-3">
+                <motion.a
+                  href="#rate-card"
+                  variants={hoverLift}
+                  className="btn btn-tag"
+                >
+                  Read the packages <ArrowUpRight className="h-4 w-4" />
+                </motion.a>
+                <motion.a
+                  href={WHATSAPP_URL}
+                  target="_blank"
+                  rel="noreferrer"
+                  variants={hoverLift}
+                  className="btn border-cream/50 text-cream hover:bg-cream/10"
+                >
+                  <MessageCircle className="h-4 w-4" /> Ask for a quote
+                </motion.a>
+              </motion.div>
+            </motion.div>
+
+            <div className="relative mx-auto w-full max-w-[480px] rotate-[-1deg] border-2 border-ink bg-paper p-5 text-ink shadow-[8px_8px_0_var(--color-marigold)]">
+              <div className="flex items-baseline justify-between border-b-2 border-ink pb-3">
+                <p className="font-shop text-lg font-extrabold uppercase leading-none tracking-[-0.02em]">
+                  DevStudio<span className="text-coral">.</span>
+                </p>
+                <p className="font-mono text-[8px] font-bold uppercase tracking-[0.14em] text-ink/45">Rate card 01</p>
+              </div>
+
+              <div className="mt-1 divide-y divide-dashed divide-ink/25">
+                {ratePackages.map((item) => (
+                  <div key={item.id} className="flex items-baseline justify-between gap-4 py-3.5">
+                    <div>
+                      <p className="font-shop text-base font-extrabold uppercase leading-none tracking-[-0.01em]">
+                        {item.name}
+                      </p>
+                      <p className="mt-1 font-mono text-[8px] uppercase tracking-[0.1em] text-ink/45">{item.fit}</p>
+                    </div>
+                    <p className="whitespace-nowrap font-mono text-xs font-bold">
+                      KSh <span className="font-shop text-xl">{item.price}</span>
+                    </p>
+                  </div>
+                ))}
+              </div>
+
+              <div className="mt-2 flex items-center justify-between border-t-2 border-ink pt-3 font-mono text-[8px] uppercase tracking-[0.1em] text-ink/45">
+                <span>Prices in KSh · USD on request</span>
+                <span className="inline-flex items-center gap-1 text-green">
+                  <ReceiptText className="h-3 w-3" /> Quoted in writing
+                </span>
+              </div>
+
+              <span className="absolute -right-3 -top-3 rotate-6 border-2 border-ink bg-marigold px-2 py-1 font-mono text-[8px] font-bold uppercase tracking-[0.1em] text-ink shadow-[2px_2px_0_var(--color-ink)]">
+                Open for work
+              </span>
+            </div>
+          </div>
+        </motion.section>
+
+        {/* Plain terms strip */}
+        <div className="border-y-2 border-ink bg-marigold text-ink">
+          <div className="container grid gap-3 py-4 sm:grid-cols-3">
+            {[
+              { icon: ReceiptText, title: "Fixed quote first", text: "Scope and price before any deposit." },
+              { icon: Globe2, title: "KSh or USD", text: "Kenyan pricing, international clients welcome." },
+              { icon: Clock3, title: "Launch support", text: "Handover is part of the job, not an upsell." },
+            ].map(({ icon: Icon, title, text }) => (
+              <div key={title} className="flex items-center gap-3">
+                <Icon className="h-4 w-4 shrink-0" />
+                <p className="text-xs leading-5">
+                  <span className="font-bold">{title}.</span> <span className="text-ink/65">{text}</span>
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Packages */}
+        <motion.section
+          id="rate-card"
+          className="scroll-mt-24 bg-cream py-16 sm:py-20"
+          variants={reveal}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.1 }}
+        >
+          <div className="container">
+            <motion.div variants={staggerContainer} className="animate-in">
+              <motion.div variants={staggerItem} className="mb-10 flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
+                <div>
+                  <h2 className="display max-w-[560px] text-[clamp(2.3rem,4.6vw,4.1rem)]">
+                    Pick your
+                    <br />
+                    <span className="text-green">package.</span>
+                  </h2>
+                </div>
+                <p className="max-w-[330px] text-sm leading-6 text-ink/55">
+                  Every package includes design, build, and a phone-first layout. Optional extras are quoted
+                  separately, before work starts.
+                </p>
+              </motion.div>
+
+              <motion.div variants={staggerContainer} className="grid gap-5 lg:grid-cols-2">
+                {ratePackages.map((item, index) => {
+                  const tone = toneStyles[item.tone as keyof typeof toneStyles];
+                  const featured = item.id === "sell";
+                  return (
+                    <motion.article
+                      variants={staggerItem}
+                      whileHover={hoverLift.whileHover}
+                      whileTap={hoverLift.whileTap}
+                      key={item.id}
+                      className={`relative flex flex-col border-2 border-ink shadow-[6px_6px_0_var(--color-green-deep)] ${tone.card}`}
+                    >
+                    {featured && (
+                      <span className="absolute -top-3 left-5 border-2 border-ink bg-coral px-2 py-1 font-mono text-[8px] font-bold uppercase tracking-[0.12em] text-paper">
+                        Best for shops
+                      </span>
+                    )}
+
+                    <div className={`border-b-2 p-5 sm:p-6 ${tone.rule}`}>
+                      <div className="flex items-start justify-between gap-4">
+                        <h3 className="font-shop text-3xl font-extrabold uppercase leading-none tracking-[-0.025em]">
+                          {item.name}
+                        </h3>
+                        <span className={`font-mono text-[10px] uppercase tracking-[0.1em] ${tone.muted}`}>
+                          No. 0{index + 1}
+                        </span>
+                      </div>
+                      <p className={`mt-2 font-mono text-[8px] font-bold uppercase tracking-[0.14em] ${tone.muted}`}>
+                        {item.fit}
+                      </p>
+
+                      <p className={`mt-3 max-w-[520px] text-sm leading-6 ${tone.muted}`}>{item.summary}</p>
+
+                      <div className={`mt-5 flex items-end justify-between border-t pt-4 ${tone.rule}`}>
+                        <p className={`font-mono text-[9px] uppercase tracking-[0.12em] ${tone.muted}`}>
+                          Starting from
+                        </p>
+                        <p className="font-mono text-xs font-bold">
+                          KSh <span className="font-shop text-4xl leading-none tracking-[-0.03em]">{item.price}</span>
+                        </p>
+                      </div>
+                    </div>
+
+                    <div className="flex flex-1 flex-col p-5 sm:p-6">
+                      <p className={`font-mono text-[8px] font-bold uppercase tracking-[0.16em] ${tone.muted}`}>
+                        In the box
+                      </p>
+                      <ul className="mt-4 grid gap-2.5 text-sm sm:grid-cols-2">
+                        {item.includes.map((feature) => (
+                          <li key={feature} className="flex items-start gap-2.5">
+                            <Check className={`mt-0.5 h-4 w-4 shrink-0 ${tone.check}`} strokeWidth={2.5} />
+                            <span className="text-[12px] leading-5 opacity-80">{feature}</span>
+                          </li>
+                        ))}
+                      </ul>
+
+                      <div className={`mt-auto flex flex-col gap-2 border-t pt-5 sm:flex-row ${tone.rule}`}>
+                        <a
+                          href={whatsappLink(item.waText)}
+                          target="_blank"
+                          rel="noreferrer"
+                          className={tone.primary}
+                        >
+                          Ask for {item.name} <ArrowUpRight className="h-4 w-4" />
+                        </a>
+                        <a href="/#contact" className={`btn ${tone.secondary}`}>
+                          Start a job card
+                        </a>
+                      </div>
+                    </div>
+                    </motion.article>
+                  );
+                })}
+              </motion.div>
+            </motion.div>
+          </div>
+        </motion.section>
+
+        {/* Comparison */}
+        <section className="relative overflow-hidden bg-green-deep py-20 text-cream grain sm:py-24">
+          <div className="pointer-events-none absolute inset-0 pegboard opacity-25" aria-hidden="true" />
+          <div className="container relative">
+            <div className="mb-9 flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
+              <div>
+                <h2 className="display max-w-[560px] text-[clamp(2.3rem,4.6vw,4.1rem)]">
+                  What’s in
+                  <br />
+                  <span className="text-marigold">the box.</span>
+                </h2>
+              </div>
+              <p className="max-w-[320px] text-sm leading-6 text-cream/60">
+                A straight comparison. If a row says “quoted”, we price it into your job card instead of guessing.
+              </p>
+            </div>
+
+            <div className="overflow-x-auto border-2 border-cream/25">
+              <table className="w-full min-w-[760px] border-collapse text-left">
+                <caption className="sr-only">Comparison of DevStudio website packages</caption>
+                <thead>
+                  <tr className="bg-paper font-mono text-[9px] uppercase tracking-[0.12em] text-ink">
+                    <th scope="col" className="p-3.5 font-bold">
+                      In the box
+                    </th>
+                    {ratePackages.map((item) => (
+                      <th key={item.id} scope="col" className="p-3.5 text-center font-bold">
+                        {item.name}
+                        <span className="mt-0.5 block font-mono text-[8px] font-medium text-ink/45">
+                          KSh {item.price}
+                        </span>
+                      </th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {inTheBox.map((row) => (
+                    <tr key={row.label} className="border-t border-cream/15 text-sm">
+                      <th scope="row" className="p-3.5 text-left font-medium text-cream/85">
+                        {row.label}
+                      </th>
+                      {row.values.map((value, index) => (
+                        <td key={index} className="p-3.5 text-center align-middle">
+                          {value === true ? (
+                            <Check className="mx-auto h-4 w-4 text-marigold" strokeWidth={2.5} />
+                          ) : value === false ? (
+                            <Minus className="mx-auto h-4 w-4 text-cream/25" />
+                          ) : (
+                            <span className="font-mono text-[10px] uppercase tracking-[0.04em] text-cream/70">
+                              {value}
+                            </span>
+                          )}
+                        </td>
+                      ))}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <p className="mt-4 font-mono text-[9px] uppercase tracking-[0.1em] text-cream/40">
+              Turnaround begins after content and deposit are confirmed.
             </p>
           </div>
         </section>
 
-        <section className="container pb-10">
-          <article className="relative overflow-hidden rounded-[26px] border border-[#171717]/10 bg-[#c8f169] p-6 sm:p-8 lg:p-10">
-            <div className="grid gap-8 lg:grid-cols-[1.1fr_0.9fr] lg:items-end">
-              <div>
-                <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#171717]/55">
-                  Lowest barrier · Upgrade anytime
-                </p>
-                <h2 className="mt-4 font-display text-4xl font-medium tracking-[-0.05em] sm:text-5xl">{lite.name}</h2>
-                <p className="mt-4 max-w-[520px] text-sm leading-6 text-[#171717]/70">{lite.description}</p>
-                <p className="mt-6 font-display text-4xl font-medium tracking-[-0.04em]">
-                  KSh {lite.price}
-                  <span className="ml-2 text-sm font-sans font-semibold tracking-normal text-[#171717]/45">starting</span>
-                </p>
-              </div>
-              <div>
-                <ul className="space-y-3 text-sm text-[#171717]/75">
-                  {lite.features.map((feature) => (
-                    <li key={feature} className="flex items-start gap-3">
-                      <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#1747d1]" />
-                      <span>{feature}</span>
-                    </li>
-                  ))}
-                </ul>
-                <div className="mt-8 flex flex-wrap gap-3">
-                  <a
-                    href={`https://wa.me/254791555419?text=${encodeURIComponent(lite.waText)}`}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="group inline-flex items-center gap-3 rounded-full bg-[#171717] px-5 py-3 text-[13px] font-semibold text-white transition hover:gap-4 hover:bg-[#1747d1]"
-                  >
-                    <MessageCircle className="h-4 w-4" /> Choose Launch Lite
-                  </a>
-                  <Link
-                    href="/#contact"
-                    className="inline-flex items-center gap-2 rounded-full px-4 py-3 text-[13px] font-semibold text-[#171717]/70 transition hover:text-[#1747d1]"
-                  >
-                    Or get an estimate <ArrowUpRight className="h-4 w-4" />
-                  </Link>
-                </div>
-              </div>
+        {/* How a quote works */}
+        <section className="bg-cream py-20 sm:py-24">
+          <div className="container grid gap-12 lg:grid-cols-[0.8fr_1.2fr]">
+            <div>
+              <h2 className="display max-w-[420px] text-[clamp(2.3rem,4.6vw,4.1rem)]">
+                No mystery
+                <br />
+                <span className="text-green">extras.</span>
+              </h2>
+              <p className="mt-5 max-w-[380px] text-sm leading-6 text-ink/60">
+                The number on the tag is a starting point. We confirm the real scope, price, and timeline in
+                writing before anything begins.
+              </p>
             </div>
-          </article>
-        </section>
 
-        <section className="container pb-24 sm:pb-32">
-          <p className="mb-6 text-[10px] font-bold uppercase tracking-[0.18em] text-[#1747d1]">Full packages</p>
-          <div className="grid gap-5 lg:grid-cols-3">
-            {packages.map((item) => (
-              <article key={item.name} className={`relative flex flex-col overflow-hidden rounded-[26px] border border-[#171717]/10 p-6 sm:p-8 ${item.accent === "cobalt" ? "bg-[#1747d1] text-white shadow-[0_24px_60px_rgba(23,71,209,0.22)]" : item.accent === "ink" ? "bg-[#171717] text-white" : "bg-white/65"}`}>
-                <div className="flex items-center justify-between gap-3">
-                  <p className={`text-[10px] font-bold uppercase tracking-[0.18em] ${item.accent === "paper" ? "text-[#1747d1]" : "text-[#c8f169]"}`}>{item.label}</p>
-                  {item.name === "Sell" && <span className="rounded-full bg-[#c8f169] px-3 py-1 text-[9px] font-bold uppercase tracking-[0.12em] text-[#171717]">Popular</span>}
-                </div>
-                <h2 className="mt-8 font-display text-5xl font-medium tracking-[-0.055em]">{item.name}</h2>
-                <p className={`mt-4 min-h-[72px] text-sm leading-6 ${item.accent === "paper" ? "text-[#171717]/60" : "text-white/65"}`}>{item.description}</p>
-                <div className="mt-8 border-t border-current/15 pt-6"><p className="text-[10px] font-bold uppercase tracking-[0.16em] opacity-60">Starting from</p><p className="mt-2 font-display text-4xl font-medium tracking-[-0.04em]">KSh {item.price}</p></div>
-                <ul className="mt-8 space-y-4 border-t border-current/15 pt-6 text-sm">
-                  {item.features.map((feature) => <li key={feature} className="flex items-start gap-3"><Check className={`mt-0.5 h-4 w-4 shrink-0 ${item.accent === "paper" ? "text-[#1747d1]" : "text-[#c8f169]"}`} /> <span className={item.accent === "paper" ? "text-[#171717]/70" : "text-white/75"}>{feature}</span></li>)}
-                </ul>
-                <div className="mt-9 flex flex-wrap gap-3">
-                  <a
-                    href={`https://wa.me/254791555419?text=${encodeURIComponent(item.waText)}`}
-                    target="_blank"
-                    rel="noreferrer"
-                    className={`group inline-flex w-fit items-center gap-3 rounded-full px-5 py-3 text-[13px] font-semibold transition hover:gap-4 ${item.accent === "paper" ? "bg-[#171717] text-white hover:bg-[#1747d1]" : "bg-white text-[#171717] hover:bg-[#c8f169]"}`}
-                  >
-                    <MessageCircle className="h-4 w-4" /> Choose {item.name}
-                  </a>
-                  <Link
-                    href="/#contact"
-                    className={`inline-flex items-center gap-2 rounded-full px-4 py-3 text-[13px] font-semibold transition ${item.accent === "paper" ? "text-[#1747d1]" : "text-white/80 hover:text-white"}`}
-                  >
-                    Or get an estimate <ArrowUpRight className="h-4 w-4" />
-                  </Link>
-                </div>
-              </article>
-            ))}
+            <ol className="grid gap-4 sm:grid-cols-2">
+              {processSteps.map((step, index) => (
+                <li
+                  key={step.number}
+                  className="flex flex-col border-2 border-ink bg-paper p-5 shadow-[4px_4px_0_var(--color-sand)]"
+                >
+                  <span className="grid h-9 w-9 place-items-center bg-green font-shop text-base font-extrabold text-cream">
+                    {index + 1}
+                  </span>
+                  <h3 className="mt-5 font-shop text-xl font-extrabold uppercase leading-[0.95] tracking-[-0.02em]">
+                    {step.title}
+                  </h3>
+                  <p className="mt-2 text-sm leading-6 text-ink/60">{step.body}</p>
+                </li>
+              ))}
+            </ol>
           </div>
         </section>
 
-        <section className="bg-[#e8e2d8] py-20 sm:py-24">
-          <div className="container grid gap-10 lg:grid-cols-[1fr_1.15fr] lg:items-center">
-            <div><p className="eyebrow">Need something different?</p><h2 className="section-title mt-4">Let’s price the<br /><span className="text-[#1747d1]">real thing.</span></h2></div>
-            <div><p className="max-w-[520px] text-base leading-7 text-[#171717]/65">Not sure between Lite and Launch? Need M-Pesa, bookings, or a custom workflow? Tell us what you’re building and we’ll recommend the most sensible route — no pressure and no mystery extras.</p><div className="mt-7 flex flex-wrap gap-4"><a href={WHATSAPP_URL} target="_blank" rel="noreferrer" className="group inline-flex items-center gap-3 rounded-full bg-[#1747d1] px-5 py-3 text-[13px] font-semibold text-white transition hover:gap-4"><MessageCircle className="h-4 w-4" /> WhatsApp for a custom quote</a><Link href="/#contact" className="inline-flex items-center gap-2 rounded-full border border-[#171717]/15 px-5 py-3 text-[13px] font-semibold text-[#171717] transition hover:border-[#1747d1] hover:text-[#1747d1]">Send an enquiry <ArrowUpRight className="h-4 w-4" /></Link></div></div>
+        {/* Custom quote */}
+        <section className="border-y-2 border-ink bg-marigold text-ink">
+          <div className="container grid gap-8 py-14 lg:grid-cols-[1.1fr_0.9fr] lg:items-center sm:py-16">
+            <div>
+              <h2 className="display max-w-[620px] text-[clamp(2.4rem,5vw,4.3rem)]">
+                Let’s price the
+                <br />
+                real thing.
+              </h2>
+              <p className="mt-4 max-w-[520px] text-sm leading-6 text-ink/65">
+                M-Pesa checkout, bookings, a member portal, a POS, or something that doesn’t fit a package — tell
+                us what the business actually needs and we’ll quote it plainly.
+              </p>
+            </div>
+            <div className="flex flex-col gap-3 lg:items-end">
+              <a href={WHATSAPP_URL} target="_blank" rel="noreferrer" className="btn btn-ink w-full lg:w-auto">
+                <MessageCircle className="h-4 w-4" /> WhatsApp for a custom quote
+              </a>
+              <a href="/#contact" className="btn btn-outline border-ink/50 w-full lg:w-auto">
+                Send a job card <ArrowUpRight className="h-4 w-4" />
+              </a>
+              <p className="font-mono text-[8px] uppercase tracking-[0.12em] text-ink/50 lg:text-right">
+                Or scroll down — the job card is right here.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        {/* Inline job card */}
+        <section id="contact" className="scroll-mt-24 bg-cream py-16 sm:py-20">
+          <div className="container grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:items-start">
+            <div>
+              <h2 className="display max-w-[380px] text-[clamp(2.2rem,4.3vw,3.7rem)]">
+                Ask us
+                <br />
+                <span className="text-green">directly.</span>
+              </h2>
+              <p className="mt-5 max-w-[360px] text-sm leading-6 text-ink/60">
+                Not sure between Lite and Launch? Send the short card and we’ll recommend the sensible route — no
+                pressure, no mystery extras.
+              </p>
+            </div>
+            <div className="border-2 border-ink bg-paper p-5 shadow-[6px_6px_0_var(--color-marigold)] sm:p-7">
+              <div className="mb-5 flex items-baseline justify-between border-b-2 border-ink pb-3">
+                <p className="font-mono text-[9px] font-bold uppercase tracking-[0.16em] text-coral">
+                  Job card · free estimate
+                </p>
+                <p className="font-mono text-[9px] uppercase tracking-[0.1em] text-ink/40">No. DS-002</p>
+              </div>
+              <JobCardForm variant="full" idPrefix="pricing" />
+            </div>
           </div>
         </section>
       </main>
 
-      <footer className="bg-[#171717] py-8 text-white"><div className="container flex flex-col gap-7 sm:flex-row sm:items-center sm:justify-between"><div className="flex items-center gap-3"><img src="/logo-mark.svg" alt="" className="h-8 w-8 rounded-lg" /><span className="text-sm font-semibold">DevStudio<span className="text-[#c8f169]">.</span></span></div><div className="flex flex-wrap gap-5 text-xs text-white/50"><a href="mailto:irungupeter204@gmail.com" className="transition hover:text-white">Email</a><a href="tel:+254791555419" className="transition hover:text-white">+254 791 555 419</a><span>© 2026 DevStudio</span></div></div></footer>
+      <SiteFooter />
+      <WhatsAppFab />
     </div>
   );
 }

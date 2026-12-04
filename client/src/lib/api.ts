@@ -73,7 +73,7 @@ export async function submitEnquiry(payload: {
   name: string;
   email: string;
   project_type: string;
-  budget: string;
+  budget?: string;
   message: string;
 }): Promise<void> {
   await apiFetch("/api/enquiries", {

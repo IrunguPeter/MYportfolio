@@ -4,6 +4,7 @@ import path from "path";
 import { fileURLToPath } from "url";
 import fs from "fs";
 import initSqlJs, { Database as SqlDatabase } from "sql.js";
+import { Resend } from "resend";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -151,6 +152,14 @@ async function startServer() {
     return new Date().toISOString();
   }
 
+    function escapeHtml(value: string): string {
+      return value
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
   /* ---------------------------------- Express ---------------------------------- */
 
   const app = express();
@@ -176,17 +185,42 @@ async function startServer() {
     }
   });
 
-  app.post("/api/enquiries", (req, res) => {
+  app.post("/api/enquiries", async (req, res) => {
     try {
       const { name, email, project_type, budget, message } = req.body;
-      if (!name || !email || !project_type || !budget) {
+      if (!name || !email || !project_type) {
         return res.status(400).json({ error: "Missing required fields" });
       }
+      const enquiryBudget = budget || "Not specified";
       insertEnquiry.run([
-        uuid(), nowIso(), name, email, project_type, budget,
+        uuid(), nowIso(), name, email, project_type, enquiryBudget,
         message || "No extra details provided.",
       ]);
       saveDb(sqlDb);
+
+      const apiKey = process.env.RESEND_API_KEY;
+      if (!apiKey) {
+        return res.status(500).json({ error: "RESEND_API_KEY is not configured" });
+      }
+      try {
+        const resend = new Resend(apiKey);
+        await resend.emails.send({
+          from: process.env.RESEND_FROM || "ClientForge <onboarding@resend.dev>",
+          to: process.env.CONTACT_RECIPIENT || "irungupeter204@gmail.com",
+          replyTo: email,
+          subject: `New project enquiry from ${escapeHtml(name)}`,
+          html: `
+            <h2>New contact-form submission</h2>
+            <p><strong>Name:</strong> ${escapeHtml(String(name))}</p>
+            <p><strong>Email:</strong> ${escapeHtml(String(email))}</p>
+            <p><strong>Project:</strong><br>${escapeHtml(String(project_type)).replace(/\n/g, "<br>")}</p>
+            <p><strong>Additional details:</strong><br>${escapeHtml(String(message || "No extra details provided.")).replace(/\n/g, "<br>")}</p>
+          `,
+        });
+      } catch (error) {
+        const detail = error instanceof Error ? error.message : "Failed to send email";
+        return res.status(502).json({ error: `Enquiry saved, but email delivery failed: ${detail}` });
+      }
       res.status(201).json({ success: true });
     } catch {
       res.status(500).json({ error: "Failed to save enquiry" });
