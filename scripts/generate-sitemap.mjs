@@ -1,7 +1,7 @@
 import fs from 'fs';
 import path from 'path';
 
-const BASE_URL = 'https://devstudio.co.ke';
+const BASE_URL = 'https://www.devstudio.co.ke';
 const OUTPUT_DIR = path.resolve('dist/public');
 const SITEMAP_PATH = path.join(OUTPUT_DIR, 'sitemap.xml');
 

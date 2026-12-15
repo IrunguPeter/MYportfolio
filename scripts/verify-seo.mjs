@@ -7,7 +7,7 @@
 import fetch from 'node-fetch';
 import { JSDOM } from 'jsdom';
 
-const BASE_URL = process.env.SITE_URL || 'https://devstudio.co.ke';
+const BASE_URL = process.env.SITE_URL || 'https://www.devstudio.co.ke';
 const PAGES = ['/', '/pricing', '/admin', '/404'];
 
 async function fetchPage(path) {

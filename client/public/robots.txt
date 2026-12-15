@@ -4,6 +4,7 @@ Allow: /
 
 # Block admin area
 Disallow: /admin/
+Disallow: /api/
 
 # Sitemap
-Sitemap: https://devstudio.co.ke/sitemap.xml
+Sitemap: https://www.devstudio.co.ke/sitemap.xml

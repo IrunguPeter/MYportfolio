@@ -3,7 +3,7 @@
  * Generates structured data (JSON-LD), meta tags, and canonical URLs
  */
 
-export const SITE_URL = 'https://devstudio.co.ke';
+export const SITE_URL = 'https://www.devstudio.co.ke';
 export const SITE_NAME = 'DevStudio';
 export const DEFAULT_TITLE = 'DevStudio — Websites that get you discovered, trusted & paid.';
 export const DEFAULT_DESCRIPTION = 'DevStudio builds fast, clear websites and online stores for Kenyan freelancers and small businesses. Fixed KSh pricing from 18,000. Live in 7–14 days. Chat on WhatsApp.';
@@ -105,14 +105,6 @@ export function webSiteSchema() {
     '@type': 'WebSite',
     name: SITE_NAME,
     url: SITE_URL,
-    potentialAction: {
-      '@type': 'SearchAction',
-      target: {
-        '@type': 'EntryPoint',
-        urlTemplate: `${SITE_URL}/search?q={search_term_string}`,
-      },
-      'query-input': 'required name=search_term_string',
-    },
   };
 }
 

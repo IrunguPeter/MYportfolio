@@ -49,10 +49,10 @@ export function SEO({
     // Meta tags
     const metaTags: Record<string, string> = {
       description: mergedMeta.description,
-      canonical: mergedMeta.canonical,
       'og:title': mergedMeta.ogTitle,
       'og:description': mergedMeta.ogDescription,
       'og:image': mergedMeta.ogImage,
+      'og:image:alt': 'DevStudio web design work',
       'og:type': mergedMeta.ogType,
       'og:site_name': 'DevStudio',
       'og:url': mergedMeta.canonical,
@@ -60,18 +60,19 @@ export function SEO({
       'twitter:title': mergedMeta.twitterTitle,
       'twitter:description': mergedMeta.twitterDescription,
       'twitter:image': mergedMeta.twitterImage,
+      'twitter:site': '@devstudio_ke',
       robots: mergedMeta.robots || 'index, follow',
     };
 
     // Update or create meta tags
     Object.entries(metaTags).forEach(([name, content]) => {
-      const selector = name.startsWith('og:') || name.startsWith('twitter:')
+      const selector = name.startsWith('og:')
         ? `meta[property="${name}"]`
         : `meta[name="${name}"]`;
       let tag = document.querySelector<HTMLMetaElement>(selector);
       if (!tag) {
         tag = document.createElement('meta');
-        if (name.startsWith('og:') || name.startsWith('twitter:')) {
+        if (name.startsWith('og:')) {
           tag.setAttribute('property', name);
         } else {
           tag.setAttribute('name', name);
