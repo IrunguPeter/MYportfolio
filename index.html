@@ -3,14 +3,37 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Peter Irungu &bull; Portfolio</title>
+    <title>Peter Irungu &bull; Web Developer &amp; Designer</title>
+
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="Peter Irungu — Front-end web developer from Kenya specialising in portfolios and landing pages that convert. Available for freelance work.">
+    <meta name="keywords" content="web developer, front-end developer, portfolio, landing page, Kenya, freelance, React, JavaScript">
+    <meta name="author" content="Peter Irungu">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://irungupeter.dev/">
+
+    <!-- Open Graph / Social Preview -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://irungupeter.dev/">
+    <meta property="og:title" content="Peter Irungu · Web Developer & Designer">
+    <meta property="og:description" content="Front-end web developer from Kenya. I build portfolios & landing pages for freelancers and businesses that convert visitors into clients.">
+    <meta property="og:image" content="https://irungupeter.dev/images/og-preview.png">
+    <meta property="og:locale" content="en_KE">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Peter Irungu · Web Developer & Designer">
+    <meta name="twitter:description" content="Front-end web developer from Kenya. I build portfolios & landing pages that convert.">
+    <meta name="twitter:image" content="https://irungupeter.dev/images/og-preview.png">
+
     <link rel="stylesheet" href="styles.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
 </head>
 <body>
 
     <div class="cursor-follower"></div>
+    <div id="scrollProgress" class="scroll-progress" aria-hidden="true"></div>
 
     <div class="noise-overlay"></div>
 
@@ -26,6 +49,7 @@
             <ul class="nav-links" id="navLinks">
                 <li><a href="#hero" class="nav-link active">Home</a></li>
                 <li><a href="#work" class="nav-link">Work</a></li>
+                <li><a href="#services" class="nav-link">Services</a></li>
                 <li><a href="#about" class="nav-link">About</a></li>
                 <li><a href="#contact" class="nav-link">Contact</a></li>
             </ul>
@@ -40,6 +64,7 @@
         </div>
     </nav>
 
+    <!-- ===== HERO ===== -->
     <section id="hero" class="hero">
         <div class="hero-bg">
             <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=1920&q=80"
@@ -51,22 +76,24 @@
         <div class="hero-inner">
             <p class="badge" data-reveal="fade-up">Available for freelance work</p>
             <h1 class="hero-title" data-reveal="fade-up">
-                I build<br>
-                <span class="gradient-text">online presences for people.</span>
+                I build portfolios<br>
+                <span class="gradient-text">&amp; landing pages that convert.</span>
             </h1>
             <p class="hero-desc" data-reveal="fade-up" data-reveal-delay="100">
-                I help people establish a strong online presence &mdash; through clean, performant websites.
+                I help freelancers and businesses establish a strong online presence &mdash; through clean, performant websites that turn visitors into clients.
             </p>
             <div class="hero-actions" data-reveal="fade-up" data-reveal-delay="200">
                 <a href="#work" class="btn btn-primary">
                     See my work <i class="fas fa-arrow-right"></i>
                 </a>
                 <a href="#contact" class="btn btn-ghost">Get in touch</a>
+                <a href="cv.html" target="_blank" rel="noopener noreferrer" class="btn btn-cv">
+                    <i class="fas fa-download"></i> Download CV
+                </a>
             </div>
             <div class="hero-socials" data-reveal="fade-up" data-reveal-delay="300">
-                <a href="https://github.com/IrunguPeter" aria-label="GitHub"><i class="fab fa-github"></i></a>
-                <a href="https://www.linkedin.com/in/peter-irungu-758aa6373" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
-                <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                <a href="https://github.com/IrunguPeter" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                <a href="https://www.linkedin.com/in/peter-irungu-758aa6373" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
             </div>
         </div>
         <div class="hero-scroll">
@@ -75,6 +102,7 @@
         </div>
     </section>
 
+    <!-- ===== WORK ===== -->
     <section id="work" class="work" data-reveal="fade-up">
         <div class="container">
             <div class="section-head" data-reveal="fade-up">
@@ -82,154 +110,228 @@
                 <h2 class="section-title">Projects I've built</h2>
                 <p class="section-desc">Each project reflects a commitment to quality and thoughtful design.</p>
             </div>
-            <div class="carousel-wrap" data-reveal="fade-up" data-reveal-delay="100">
-                <div class="carousel-track" id="carouselTrack">
-                    <article class="work-card">
-                        <div class="work-img">
-                            <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=600&q=75"
-                                 alt="ALX Capstone Project"
-                                 loading="lazy">
-                            <div class="work-img-overlay"></div>
+            <div class="work-filters" data-reveal="fade-up" data-reveal-delay="50">
+                <button class="filter-btn active" data-filter="all">All</button>
+                <button class="filter-btn" data-filter="frontend">Frontend</button>
+                <button class="filter-btn" data-filter="fullstack">Full-Stack</button>
+                <button class="filter-btn" data-filter="python">Python &amp; Automation</button>
+            </div>
+            <div class="projects-grid" id="projectsGrid" data-reveal="fade-up" data-reveal-delay="100">
+
+                <article class="work-card work-card--large" data-category="fullstack">
+                    <div class="work-img">
+                        <img src="images/pc-builder.png"
+                             alt="ALX Capstone Project — PC Builder App"
+                             loading="lazy">
+                        <div class="work-img-overlay"></div>
+                    </div>
+                    <div class="work-body">
+                        <div class="work-tags">
+                            <span>JavaScript</span>
+                            <span>Full-Stack</span>
                         </div>
-                        <div class="work-body">
-                            <div class="work-tags">
-                                <span>JavaScript</span>
-                                <span>Full-Stack</span>
-                            </div>
-                            <h3>ALX Capstone Project</h3>
-                            <p>The final capstone project for ALX — a full-stack web application showcasing everything learned throughout the program.</p>
-                            <div class="work-links">
-                                <a href="https://pcbuilderapp.vercel.app" target="_blank" rel="noopener noreferrer">
-                                    Live Demo <i class="fas fa-arrow-right"></i>
-                                </a>
-                                <a href="https://github.com/IrunguPeter/alx-capstone-project" target="_blank" rel="noopener noreferrer">
-                                    <i class="fab fa-github"></i> Source
-                                </a>
-                            </div>
+                        <h3>ALX Capstone Project</h3>
+                        <p>The final capstone project for ALX — a full-stack PC Builder web application showcasing everything learned throughout the program.</p>
+                        <div class="work-links">
+                            <a href="https://pcbuilderapp.vercel.app" target="_blank" rel="noopener noreferrer">
+                                Live Demo <i class="fas fa-arrow-right"></i>
+                            </a>
+                            <a href="https://github.com/IrunguPeter/alx-capstone-project" target="_blank" rel="noopener noreferrer">
+                                <i class="fab fa-github"></i> Source
+                            </a>
                         </div>
-                    </article>
-                    <article class="work-card">
-                        <div class="work-img">
-                            <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=600&q=75"
-                                 alt="FC League Companion"
-                                 loading="lazy">
-                            <div class="work-img-overlay"></div>
+                    </div>
+                </article>
+
+                <article class="work-card" data-category="frontend">
+                    <div class="work-img">
+                        <img src="images/fc-league.png"
+                             alt="FC League Companion App"
+                             loading="lazy">
+                        <div class="work-img-overlay"></div>
+                    </div>
+                    <div class="work-body">
+                        <div class="work-tags">
+                            <span>TypeScript</span>
+                            <span>React</span>
+                            <span>Firebase</span>
                         </div>
-                        <div class="work-body">
-                            <div class="work-tags">
-                                <span>TypeScript</span>
-                                <span>React</span>
-                                <span>Firebase</span>
-                            </div>
-                            <h3>FC League Companion</h3>
-                            <p>Track FIFA game night scores with friends in real-time. Google login, live standings, QR code invites, and auto-calculated rankings.</p>
-                            <div class="work-links">
-                                <a href="https://fc-league-app.vercel.app" target="_blank" rel="noopener noreferrer">
-                                    Live Demo <i class="fas fa-arrow-right"></i>
-                                </a>
-                                <a href="https://github.com/IrunguPeter/FC-league-app" target="_blank" rel="noopener noreferrer">
-                                    <i class="fab fa-github"></i> Source
-                                </a>
-                            </div>
+                        <h3>FC League Companion</h3>
+                        <p>Track FIFA game night scores with friends in real-time. Google login, live standings, QR code invites, and auto-calculated rankings.</p>
+                        <div class="work-links">
+                            <a href="https://fc-league-app.vercel.app" target="_blank" rel="noopener noreferrer">
+                                Live Demo <i class="fas fa-arrow-right"></i>
+                            </a>
+                            <a href="https://github.com/IrunguPeter/FC-league-app" target="_blank" rel="noopener noreferrer">
+                                <i class="fab fa-github"></i> Source
+                            </a>
                         </div>
-                    </article>
-                    <article class="work-card">
-                        <div class="work-img">
-                            <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=600&q=75"
-                                 alt="EntrepStore"
-                                 loading="lazy">
-                            <div class="work-img-overlay"></div>
+                    </div>
+                </article>
+
+                <article class="work-card" data-category="fullstack">
+                    <div class="work-img">
+                        <img src="images/entrestore.png"
+                             alt="EntrepStore E-Commerce Dashboard"
+                             loading="lazy">
+                        <div class="work-img-overlay"></div>
+                    </div>
+                    <div class="work-body">
+                        <div class="work-tags">
+                            <span>TypeScript</span>
+                            <span>React</span>
+                            <span>Express</span>
                         </div>
-                        <div class="work-body">
-                            <div class="work-tags">
-                                <span>TypeScript</span>
-                                <span>React</span>
-                                <span>Express</span>
-                            </div>
-                            <h3>EntrepStore (E-Shop)</h3>
-                            <p>Full-stack e-commerce platform for micro businesses. Admin dashboard, product management, sales analytics, and SQLite backend.</p>
-                            <div class="work-links">
-                                <a href="https://github.com/IrunguPeter/E-shop" target="_blank" rel="noopener noreferrer">
-                                    <i class="fab fa-github"></i> Source
-                                </a>
-                            </div>
+                        <h3>EntrepStore (E-Shop)</h3>
+                        <p>Full-stack e-commerce platform for micro businesses. Admin dashboard, product management, sales analytics, and SQLite backend.</p>
+                        <div class="work-links">
+                            <a href="https://github.com/IrunguPeter/E-shop" target="_blank" rel="noopener noreferrer">
+                                <i class="fab fa-github"></i> Source
+                            </a>
                         </div>
-                    </article>
-                    <article class="work-card">
-                        <div class="work-img">
-                            <img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=600&q=75"
-                                 alt="cashsasa"
-                                 loading="lazy">
-                            <div class="work-img-overlay"></div>
+                    </div>
+                </article>
+
+                <article class="work-card" data-category="python">
+                    <div class="work-img">
+                        <img src="images/cashsasa.png"
+                             alt="cashsasa Advertising Platform"
+                             loading="lazy">
+                        <div class="work-img-overlay"></div>
+                    </div>
+                    <div class="work-body">
+                        <div class="work-tags">
+                            <span>Python</span>
+                            <span>Web</span>
                         </div>
-                        <div class="work-body">
-                            <div class="work-tags">
-                                <span>Python</span>
-                                <span>Web</span>
-                            </div>
-                            <h3>cashsasa</h3>
-                            <p>An advertising platform that rewards users through commissions and referrals. Built with Python for the backend.</p>
-                            <div class="work-links">
-                                <a href="https://github.com/IrunguPeter/cashsasa" target="_blank" rel="noopener noreferrer">
-                                    <i class="fab fa-github"></i> Source
-                                </a>
-                            </div>
+                        <h3>cashsasa</h3>
+                        <p>An advertising platform that rewards users through commissions and referrals. Built with Python for the backend.</p>
+                        <div class="work-links">
+                            <a href="https://github.com/IrunguPeter/cashsasa" target="_blank" rel="noopener noreferrer">
+                                <i class="fab fa-github"></i> Source
+                            </a>
                         </div>
-                    </article>
-                    <article class="work-card">
-                        <div class="work-img">
-                            <img src="https://images.unsplash.com/photo-1534972195531-d756b9bfa9f2?w=600&q=75"
-                                 alt="Python Game"
-                                 loading="lazy">
-                            <div class="work-img-overlay"></div>
+                    </div>
+                </article>
+
+                <article class="work-card work-card--large" data-category="python">
+                    <div class="work-img">
+                        <img src="images/python-game.png"
+                             alt="Python Space Defender Game"
+                             loading="lazy">
+                        <div class="work-img-overlay"></div>
+                    </div>
+                    <div class="work-body">
+                        <div class="work-tags">
+                            <span>Python</span>
+                            <span>Game</span>
                         </div>
-                        <div class="work-body">
-                            <div class="work-tags">
-                                <span>Python</span>
-                                <span>Game</span>
-                            </div>
-                            <h3>Python Game</h3>
-                            <p>A fun interactive game built in Python, demonstrating core programming concepts, game loops, and player mechanics.</p>
-                            <div class="work-links">
-                                <a href="https://github.com/IrunguPeter/python-game" target="_blank" rel="noopener noreferrer">
-                                    <i class="fab fa-github"></i> Source
-                                </a>
-                            </div>
+                        <h3>Python Game</h3>
+                        <p>A fun interactive arcade game built in Python, demonstrating core programming concepts, game loops, and player mechanics.</p>
+                        <div class="work-links">
+                            <a href="https://github.com/IrunguPeter/python-game" target="_blank" rel="noopener noreferrer">
+                                <i class="fab fa-github"></i> Source
+                            </a>
                         </div>
-                    </article>
-                    <article class="work-card">
-                        <div class="work-img">
-                            <img src="https://images.unsplash.com/photo-1516116216624-53e697fedbea?w=600&q=75"
-                                 alt="Todoist Bot"
-                                 loading="lazy">
-                            <div class="work-img-overlay"></div>
+                    </div>
+                </article>
+
+                <article class="work-card" data-category="python">
+                    <div class="work-img">
+                        <img src="images/todoist-bot.png"
+                             alt="Todoist Automation Bot"
+                             loading="lazy">
+                        <div class="work-img-overlay"></div>
+                    </div>
+                    <div class="work-body">
+                        <div class="work-tags">
+                            <span>Python</span>
+                            <span>Automation</span>
                         </div>
-                        <div class="work-body">
-                            <div class="work-tags">
-                                <span>Python</span>
-                                <span>Automation</span>
-                            </div>
-                            <h3>Todoist Bot</h3>
-                            <p>Automation bot that streamlines data entry into Todoist, making task management faster and more efficient through automation.</p>
-                            <div class="work-links">
-                                <a href="https://github.com/IrunguPeter/Todoist_bot" target="_blank" rel="noopener noreferrer">
-                                    <i class="fab fa-github"></i> Source
-                                </a>
-                            </div>
+                        <h3>Todoist Bot</h3>
+                        <p>Automation bot that streamlines data entry into Todoist, making task management faster and more efficient through automation.</p>
+                        <div class="work-links">
+                            <a href="https://github.com/IrunguPeter/Todoist_bot" target="_blank" rel="noopener noreferrer">
+                                <i class="fab fa-github"></i> Source
+                            </a>
                         </div>
-                    </article>
-                </div>
-                <button class="carousel-btn carousel-prev" id="prevBtn" aria-label="Previous">
-                    <i class="fas fa-chevron-left"></i>
-                </button>
-                <button class="carousel-btn carousel-next" id="nextBtn" aria-label="Next">
-                    <i class="fas fa-chevron-right"></i>
-                </button>
-                <div class="carousel-dots" id="carouselDots"></div>
+                    </div>
+                </article>
+
             </div>
         </div>
     </section>
 
+    <!-- ===== SERVICES ===== -->
+    <section id="services" class="services">
+        <div class="container">
+            <div class="section-head" data-reveal="fade-up">
+                <span class="section-tag">What I offer</span>
+                <h2 class="section-title">Services &amp; Pricing</h2>
+                <p class="section-desc">Straightforward packages designed for freelancers and small businesses.</p>
+            </div>
+            <div class="services-grid" data-reveal="fade-up" data-reveal-delay="100">
+
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-id-card"></i>
+                    </div>
+                    <h3>Portfolio Website</h3>
+                    <p class="service-price">From <strong>$150</strong></p>
+                    <p class="service-desc">A stunning personal portfolio that showcases your work and gets you hired — or lands you that next client.</p>
+                    <ul class="service-features">
+                        <li><i class="fas fa-check"></i> Responsive design (mobile-first)</li>
+                        <li><i class="fas fa-check"></i> Projects &amp; skills showcase</li>
+                        <li><i class="fas fa-check"></i> Working contact form</li>
+                        <li><i class="fas fa-check"></i> Dark / light mode</li>
+                        <li><i class="fas fa-check"></i> Fast load times &amp; SEO-ready</li>
+                        <li><i class="fas fa-check"></i> 3-day delivery</li>
+                    </ul>
+                    <a href="#contact" class="btn btn-service">Get started <i class="fas fa-arrow-right"></i></a>
+                </div>
+
+                <div class="service-card service-card--featured">
+                    <div class="service-badge-featured">Most Popular</div>
+                    <div class="service-icon">
+                        <i class="fas fa-rocket"></i>
+                    </div>
+                    <h3>Landing Page</h3>
+                    <p class="service-price">From <strong>$120</strong></p>
+                    <p class="service-desc">A high-converting landing page for your product, service, or campaign. Designed to turn visitors into leads.</p>
+                    <ul class="service-features">
+                        <li><i class="fas fa-check"></i> Conversion-focused design</li>
+                        <li><i class="fas fa-check"></i> Clear call-to-action sections</li>
+                        <li><i class="fas fa-check"></i> Testimonials &amp; social proof</li>
+                        <li><i class="fas fa-check"></i> Email capture integration</li>
+                        <li><i class="fas fa-check"></i> Analytics-ready</li>
+                        <li><i class="fas fa-check"></i> 2-day delivery</li>
+                    </ul>
+                    <a href="#contact" class="btn btn-service btn-service--primary">Get started <i class="fas fa-arrow-right"></i></a>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-layer-group"></i>
+                    </div>
+                    <h3>Full-Stack Web App</h3>
+                    <p class="service-price"><strong>Custom quote</strong></p>
+                    <p class="service-desc">Need a backend, database, and custom logic? I'll build the complete solution — from database design to deployment.</p>
+                    <ul class="service-features">
+                        <li><i class="fas fa-check"></i> React / TypeScript frontend</li>
+                        <li><i class="fas fa-check"></i> Node.js / Python backend</li>
+                        <li><i class="fas fa-check"></i> Database design &amp; setup</li>
+                        <li><i class="fas fa-check"></i> User authentication</li>
+                        <li><i class="fas fa-check"></i> Deployment &amp; hosting</li>
+                        <li><i class="fas fa-check"></i> Timeline on consultation</li>
+                    </ul>
+                    <a href="#contact" class="btn btn-service">Let's talk <i class="fas fa-arrow-right"></i></a>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== ABOUT ===== -->
     <section id="about" class="about" data-reveal="fade-up">
         <div class="container">
             <div class="about-grid">
@@ -246,15 +348,15 @@
                     <div class="about-stats">
                         <div class="stat">
                             <span class="stat-num" data-target="1">0</span>
-                            <span class="stat-label">Year</span>
+                            <span class="stat-label">Yr exp.</span>
                         </div>
                         <div class="stat">
                             <span class="stat-num" data-target="20">0</span>
                             <span class="stat-label">Projects</span>
                         </div>
                         <div class="stat">
-                            <span class="stat-num" data-target="6">0</span>
-                            <span class="stat-label">Tools</span>
+                            <span class="stat-num" data-target="10">0</span>
+                            <span class="stat-label">Happy clients</span>
                         </div>
                     </div>
                 </div>
@@ -268,22 +370,127 @@
                     </p>
                     <p>
                         Whether you're a freelancer needing a portfolio, or a business wanting a landing page
-                        that converts — I turn your vision into a website that works.
+                        that converts &mdash; I turn your vision into a website that works.
                     </p>
-                    <div class="about-tech">
-                        <i class="fab fa-html5" role="img" aria-label="HTML5"></i>
-                        <i class="fab fa-css3-alt" role="img" aria-label="CSS3"></i>
-                        <i class="fab fa-js" role="img" aria-label="JavaScript"></i>
-                        <i class="fab fa-react" role="img" aria-label="React"></i>
-                        <i class="fab fa-node-js" role="img" aria-label="Node.js"></i>
-                        <i class="fab fa-python" role="img" aria-label="Python"></i>
-                        <i class="fab fa-figma" role="img" aria-label="Figma"></i>
+                    <div class="skills-grid">
+                        <div class="skill-group-card">
+                            <div class="skill-group-header">
+                                <i class="fas fa-laptop-code"></i>
+                                <h3>Frontend</h3>
+                            </div>
+                            <div class="skill-tags">
+                                <span>HTML5</span>
+                                <span>CSS3</span>
+                                <span>JavaScript</span>
+                                <span>React</span>
+                                <span>TypeScript</span>
+                            </div>
+                        </div>
+                        <div class="skill-group-card">
+                            <div class="skill-group-header">
+                                <i class="fas fa-server"></i>
+                                <h3>Backend</h3>
+                            </div>
+                            <div class="skill-tags">
+                                <span>Node.js</span>
+                                <span>Express</span>
+                                <span>Python</span>
+                                <span>SQLite</span>
+                                <span>Firebase</span>
+                            </div>
+                        </div>
+                        <div class="skill-group-card">
+                            <div class="skill-group-header">
+                                <i class="fas fa-gamepad"></i>
+                                <h3>Games & Automation</h3>
+                            </div>
+                            <div class="skill-tags">
+                                <span>Pygame</span>
+                                <span>Automation Bots</span>
+                                <span>API Integrations</span>
+                            </div>
+                        </div>
+                        <div class="skill-group-card">
+                            <div class="skill-group-header">
+                                <i class="fas fa-palette"></i>
+                                <h3>Design & Tools</h3>
+                            </div>
+                            <div class="skill-tags">
+                                <span>Figma</span>
+                                <span>Git & GitHub</span>
+                                <span>VS Code</span>
+                                <span>Responsive Layouts</span>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
+    <!-- ===== TESTIMONIALS ===== -->
+    <section id="testimonials" class="testimonials">
+        <div class="container">
+            <div class="section-head" data-reveal="fade-up">
+                <span class="section-tag">Kind words</span>
+                <h2 class="section-title">What clients say</h2>
+                <p class="section-desc">Feedback from people I've had the pleasure of working with.</p>
+            </div>
+            <div class="testimonials-grid" data-reveal="fade-up" data-reveal-delay="100">
+
+                <div class="testimonial-card">
+                    <div class="testimonial-stars">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <blockquote>
+                        "Peter built my photography portfolio in just a few days and the result was incredible. The design is clean, loads super fast, and I've already gotten two new client enquiries through the contact form. Worth every shilling."
+                    </blockquote>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar">NK</div>
+                        <div>
+                            <strong>Njeri Kamau</strong>
+                            <span>Freelance Photographer, Nairobi</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card testimonial-card--featured">
+                    <div class="testimonial-stars">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <blockquote>
+                        "Our business landing page went from zero to live in 3 days. Peter understood exactly what we needed and delivered a professional, mobile-friendly page that's already driving leads. Highly recommended."
+                    </blockquote>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar">DM</div>
+                        <div>
+                            <strong>David Mwangi</strong>
+                            <span>CEO, Mwangi Solutions</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card">
+                    <div class="testimonial-stars">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <blockquote>
+                        "Great communicator and talented developer. Peter took my rough ideas and turned them into a polished portfolio I'm proud to share. The dark mode feature is a personal favourite — exactly what I wanted."
+                    </blockquote>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar">AO</div>
+                        <div>
+                            <strong>Amara Osei</strong>
+                            <span>UX Designer, Accra</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== CONTACT ===== -->
     <section id="contact" class="contact" data-reveal="fade-up">
         <div class="container">
             <div class="section-head" data-reveal="fade-up">
@@ -310,7 +517,7 @@
                                 <i class="fas fa-map-marker-alt"></i>
                                 <div>
                                     <span class="detail-label">Location</span>
-                                    <span>Kenya</span>
+                                    <span>Kenya &mdash; Available worldwide</span>
                                 </div>
                             </div>
                             <div class="detail">
@@ -318,6 +525,13 @@
                                 <div>
                                     <span class="detail-label">GitHub</span>
                                     <span>github.com/IrunguPeter</span>
+                                </div>
+                            </div>
+                            <div class="detail">
+                                <i class="fab fa-linkedin-in"></i>
+                                <div>
+                                    <span class="detail-label">LinkedIn</span>
+                                    <a href="https://www.linkedin.com/in/peter-irungu-758aa6373" target="_blank" rel="noopener noreferrer" style="color:inherit">linkedin.com/in/peter-irungu</a>
                                 </div>
                             </div>
                         </div>
@@ -363,9 +577,8 @@
         <div class="footer-inner">
             <p>&copy; 2026 Peter Irungu &mdash; Built with <i class="fas fa-heart" style="color: var(--accent);"></i></p>
             <div class="footer-links">
-                <a href="https://github.com/IrunguPeter" aria-label="GitHub"><i class="fab fa-github"></i></a>
-                <a href="https://www.linkedin.com/in/peter-irungu-758aa6373" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
-                <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                <a href="https://github.com/IrunguPeter" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                <a href="https://www.linkedin.com/in/peter-irungu-758aa6373" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
             </div>
             <button id="scrollTop" class="top-btn" aria-label="Scroll to top">
                 <i class="fas fa-arrow-up"></i>
