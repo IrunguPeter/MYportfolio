@@ -1,6 +1,6 @@
 document.addEventListener('DOMContentLoaded', () => {
 
-    /* Theme toggle */
+    /* ===== Theme Toggle ===== */
     const themeBtn = document.getElementById('themeToggle');
     const icon = themeBtn.querySelector('i');
     const saved = localStorage.getItem('theme') || 'light';
@@ -15,7 +15,7 @@ document.addEventListener('DOMContentLoaded', () => {
         icon.className = next === 'dark' ? 'fas fa-sun' : 'fas fa-moon';
     });
 
-    /* Mobile menu */
+    /* ===== Mobile Menu ===== */
     const menuBtn = document.getElementById('menuBtn');
     const navLinks = document.getElementById('navLinks');
 
@@ -31,23 +31,96 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    /* Scroll spy */
-    window.addEventListener('scroll', () => {
-        const sections = document.querySelectorAll('section[id]');
-        const scrollY = window.scrollY + 80;
+    /* ===== Optimized Scroll Handler ===== */
+    const navbar = document.getElementById('navbar');
+    const heroBg = document.getElementById('heroBg');
+    const topBtn = document.getElementById('scrollTop');
+    const sections = document.querySelectorAll('section[id]');
+    const navLinksList = document.querySelectorAll('.nav-link');
+    const hero = document.querySelector('.hero');
+
+    let isScrolling = false;
+
+    function handleScroll() {
+        const scrollY = window.scrollY;
+
+        // Navbar Effect
+        navbar.classList.toggle('scrolled', scrollY > 50);
+
+        // Scroll Spy
+        let currentId = '';
         sections.forEach(section => {
-            const top = section.offsetTop;
-            const height = section.offsetHeight;
-            const id = section.getAttribute('id');
-            if (scrollY >= top && scrollY < top + height) {
-                document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
-                const match = document.querySelector(`.nav-link[href="#${id}"]`);
-                if (match) match.classList.add('active');
+            const sectionTop = section.offsetTop;
+            const sectionHeight = section.offsetHeight;
+            if (scrollY >= sectionTop - 150) {
+                currentId = section.getAttribute('id');
             }
+        });
+
+        navLinksList.forEach(link => {
+            link.classList.remove('active');
+            if (link.getAttribute('href') === `#${currentId}`) {
+                link.classList.add('active');
+            }
+        });
+
+        // Hero Parallax
+        if (heroBg && hero && scrollY < hero.offsetHeight) {
+            const translateY = scrollY * 0.3;
+            heroBg.style.transform = `translateY(${translateY}px) scale(1.05)`;
+        }
+
+        // Top Button & Counters
+        topBtn.classList.toggle('visible', scrollY > 400);
+        animateCounters();
+    }
+
+    window.addEventListener('scroll', () => {
+        if (!isScrolling) {
+            window.requestAnimationFrame(() => {
+                handleScroll();
+                isScrolling = false;
+            });
+            isScrolling = true;
+        }
+    }, { passive: true });
+
+    /* ===== Scroll Reveal (Intersection Observer) ===== */
+    const revealElements = document.querySelectorAll('[data-reveal]');
+
+    const revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                const el = entry.target;
+                const delay = parseInt(el.getAttribute('data-reveal-delay')) || 0;
+                setTimeout(() => {
+                    el.classList.add('revealed');
+                }, delay);
+                revealObserver.unobserve(el);
+            }
+        });
+    }, {
+        threshold: 0.15,
+        rootMargin: '0px 0px -50px 0px'
+    });
+
+    revealElements.forEach(el => revealObserver.observe(el));
+
+    /* ===== Magnetic Buttons ===== */
+    const magneticBtns = document.querySelectorAll('.btn-primary, .btn-ghost, .theme-btn');
+    magneticBtns.forEach(btn => {
+        btn.addEventListener('mousemove', e => {
+            const rect = btn.getBoundingClientRect();
+            const x = e.clientX - rect.left - rect.width / 2;
+            const y = e.clientY - rect.top - rect.height / 2;
+            btn.style.transform = `translate(${x * 0.15}px, ${y * 0.15}px)`;
+        });
+        btn.addEventListener('mouseleave', () => {
+            btn.style.transform = `translate(0px, 0px)`;
         });
     });
 
-    /* Counter animation */
+    /* ===== Counter Animation ===== */
     const counters = document.querySelectorAll('.stat-num');
     let counted = false;
 
@@ -74,20 +147,14 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
-    /* Scroll-to-top button */
-    const topBtn = document.getElementById('scrollTop');
-    window.addEventListener('scroll', () => {
-        topBtn.classList.toggle('visible', window.scrollY > 400);
-        animateCounters();
-    });
-
+    /* ===== Scroll-to-Top Click ===== */
     topBtn.addEventListener('click', () => {
         window.scrollTo({ top: 0, behavior: 'smooth' });
     });
 
     animateCounters();
 
-    /* Form validation */
+    /* ===== Form Validation ===== */
     const form = document.getElementById('contactForm');
     const submitBtn = document.getElementById('submitBtn');
     const btnText = document.getElementById('btnText');
@@ -128,10 +195,14 @@ document.addEventListener('DOMContentLoaded', () => {
         submitBtn.classList.add('loading');
         btnText.textContent = 'Sending...';
 
-        fetch('/api/contact', {
+        fetch('https://api.web3forms.com/submit', {
             method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
+            headers: {
+                'Content-Type': 'application/json',
+                'Accept': 'application/json'
+            },
             body: JSON.stringify({
+                access_key: '691b935c-2b39-41cd-9894-2b117f8b9ff4',
                 name: name.value.trim(),
                 email: email.value.trim(),
                 subject: subject.value.trim(),
@@ -163,7 +234,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    /* Carousel */
+    /* ===== Carousel ===== */
     const track = document.getElementById('carouselTrack');
     const prevBtn = document.getElementById('prevBtn');
     const nextBtn = document.getElementById('nextBtn');
@@ -200,6 +271,37 @@ document.addEventListener('DOMContentLoaded', () => {
     document.addEventListener('keydown', e => {
         if (e.key === 'ArrowLeft') prevBtn.click();
         if (e.key === 'ArrowRight') nextBtn.click();
+    });
+
+    /* ===== Touch Swipe for Carousel ===== */
+    let startX = 0;
+    let isDragging = false;
+
+    track.addEventListener('touchstart', e => {
+        startX = e.touches[0].clientX;
+        isDragging = true;
+    }, { passive: true });
+
+    track.addEventListener('touchend', e => {
+        if (!isDragging) return;
+        const endX = e.changedTouches[0].clientX;
+        const diff = startX - endX;
+        if (Math.abs(diff) > 50) {
+            if (diff > 0) nextBtn.click();
+            else prevBtn.click();
+        }
+        isDragging = false;
+    }, { passive: true });
+
+    /* ===== Smooth anchor scrolling ===== */
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            const target = document.querySelector(this.getAttribute('href'));
+            if (target) {
+                e.preventDefault();
+                target.scrollIntoView({ behavior: 'smooth' });
+            }
+        });
     });
 
 });
