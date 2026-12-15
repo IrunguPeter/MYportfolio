@@ -1,5 +1,9 @@
+# DevStudio robots.txt
 User-agent: *
 Allow: /
-Disallow: /admin
 
-Sitemap: https://www.devstudio.co.ke/sitemap.xml
+# Block admin area
+Disallow: /admin/
+
+# Sitemap
+Sitemap: https://devstudio.co.ke/sitemap.xml

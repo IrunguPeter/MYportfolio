@@ -6,11 +6,13 @@
   "scripts": {
     "dev": "vite --host",
     "server": "tsx server/index.ts",
-    "build": "vite build",
+    "build": "vite build && node scripts/generate-sitemap.mjs",
     "start": "NODE_ENV=production tsx server/index.ts",
     "preview": "vite preview --host",
     "check": "tsc --noEmit",
-    "format": "prettier --write ."
+    "format": "prettier --write .",
+    "sitemap": "node scripts/generate-sitemap.mjs",
+    "verify:seo": "SITE_URL=http://localhost:3000 node scripts/verify-seo.mjs"
   },
   "dependencies": {
     "@hookform/resolvers": "^5.2.2",
@@ -79,6 +81,8 @@
     "@types/sql.js": "^1.16.1",
     "@vitejs/plugin-react": "^5.0.4",
     "autoprefixer": "^10.4.20",
+    "jsdom": "^31.3.0",
+    "node-fetch": "^3.3.2",
     "playwright": "^1.65.2",
     "postcss": "^8.4.47",
     "prettier": "^3.6.2",

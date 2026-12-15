@@ -1,17 +1,12 @@
 import { useState } from "react";
-import { ArrowUpRight, Check, ChevronDown, CircleArrowUp, Code2, Compass, Layers3, Mail, Menu, MoveRight, Phone, X } from "lucide-react";
+import { ArrowUpRight, Check, ChevronDown, CircleArrowUp, Code2, Compass, Layers3, Mail, MoveRight, Phone } from "lucide-react";
 import { submitEnquiry } from "../lib/api";
 import { EMAIL, PHONE_DISPLAY, WHATSAPP_NUMBER } from "../lib/site-content";
+import { StudioFooter, StudioHeader } from "../components/public/StudioChrome";
+import { SEO } from "../components/SEO";
+import { HOME_FAQS } from "../lib/seo";
 
 const phoneHref = `tel:+${WHATSAPP_NUMBER}`;
-
-const navItems = [
-  { label: "Work", href: "#work" },
-  { label: "Services", href: "#services" },
-  { label: "Process", href: "#process" },
-  { label: "About", href: "#about" },
-  { label: "Pricing", href: "/pricing" },
-];
 
 const projects = [
   {
@@ -60,11 +55,15 @@ const faqs = [
 ];
 
 export default function Home() {
-  const [menuOpen, setMenuOpen] = useState(false);
   const [openFaq, setOpenFaq] = useState<number | null>(null);
   const [submitted, setSubmitted] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState("");
+
+  // SEO: Homepage schemas
+  const homeSchemas = [
+    // Organization, WebSite, LocalBusiness are added automatically by SEO component
+  ];
 
   const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -91,18 +90,17 @@ export default function Home() {
   };
 
   return (
-    <div className="site-shell">
-      <header className="site-header">
-        <a className="wordmark" href="#top" aria-label="DevStudio home"><span className="wordmark-mark">+</span> DevStudio</a>
-        <nav className={menuOpen ? "main-nav is-open" : "main-nav"} aria-label="Primary navigation">
-          {navItems.map((item) => <a key={item.href} href={item.href} onClick={() => setMenuOpen(false)}>{item.label}</a>)}
-          <a className="nav-cta" href={phoneHref} onClick={() => setMenuOpen(false)}>Call Peter <Phone size={16} /></a>
-        </nav>
-        <button className="menu-toggle" onClick={() => setMenuOpen(!menuOpen)} aria-label={menuOpen ? "Close menu" : "Open menu"} aria-expanded={menuOpen}>{menuOpen ? <X /> : <Menu />}</button>
-      </header>
+    <>
+      <SEO
+        page="home"
+        faqs={HOME_FAQS}
+        breadcrumbs={[{ name: 'Home', url: '/' }]}
+      />
+      <div className="site-shell">
+        <StudioHeader current="home" />
 
-      <main id="top">
-        <section className="hero section-pad">
+      <main id="main">
+        <section id="top" className="hero section-pad">
           <div className="hero-kicker"><span className="status-dot" /> Independent web developer / Nairobi — working worldwide</div>
           <div className="hero-layout">
             <h1>Make your<br /><span>website</span> do<br />more.</h1>
@@ -116,7 +114,7 @@ export default function Home() {
             </div>
           </div>
           <div className="hero-bottom"><span>Scroll to explore</span><span className="scroll-line" /><span>01 / 06</span></div>
-          <div className="hero-orbit"><span className="orbit-ring ring-one" /><span className="orbit-ring ring-two" /><span className="orbit-core">CG</span></div>
+          <div className="hero-orbit"><span className="orbit-ring ring-one" /><span className="orbit-ring ring-two" /><span className="orbit-core">DS</span></div>
         </section>
 
         <section className="signal-strip"><div><strong>Not just a pretty homepage.</strong><span>Clear positioning. Better decisions. Measurable momentum.</span></div><span className="signal-arrow">↘</span></section>
@@ -163,7 +161,8 @@ export default function Home() {
         </section>
       </main>
 
-      <footer className="site-footer"><a className="wordmark" href="#top"><span className="wordmark-mark">+</span> DevStudio</a><span>© 2026 DevStudio. Nairobi, Kenya.</span><div className="footer-links"><a href={phoneHref}>Call {PHONE_DISPLAY}</a><a href={`mailto:${EMAIL}`}>Email</a></div></footer>
+      <StudioFooter />
     </div>
+    </>
   );
 }

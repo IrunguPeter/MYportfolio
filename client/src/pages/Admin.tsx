@@ -3,6 +3,7 @@ import { Link } from "wouter";
 import { toast } from "sonner";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { SEO } from "../components/SEO";
 import {
   Card,
   CardContent,
@@ -223,20 +224,38 @@ export default function Admin() {
     setAuthed(false);
   }, []);
 
+  // SEO: Admin page should be noindex, nofollow
+  const adminSEO = (
+    <SEO
+      page="admin"
+      meta={{
+        robots: 'noindex, nofollow',
+      }}
+    />
+  );
+
   if (!authed) {
     return (
-      <GateView
-        keyInput={keyInput}
-        setKeyInput={setKeyInput}
-        submitting={loading}
-        error={authFailed}
-        disabled={!keyInput.trim()}
-        onSubmit={handleUnlock}
-      />
+      <>
+        {adminSEO}
+        <GateView
+          keyInput={keyInput}
+          setKeyInput={setKeyInput}
+          submitting={loading}
+          error={authFailed}
+          disabled={!keyInput.trim()}
+          onSubmit={handleUnlock}
+        />
+      </>
     );
   }
 
-  return <Console data={data} loading={loading} onReload={() => void loadAll()} onLock={handleLock} />;
+  return (
+    <>
+      {adminSEO}
+      <Console data={data} loading={loading} onReload={() => void loadAll()} onLock={handleLock} />
+    </>
+  );
 }
 
 function GateView({
