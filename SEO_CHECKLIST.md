@@ -17,10 +17,8 @@ The SEO component injects these schemas client-side. For maximum SEO benefit, th
 - [x] **Organization schema** - Injected on homepage
 - [x] **WebSite schema** (with SearchAction) - Injected on homepage
 - [x] **LocalBusiness schema** - Injected on homepage (Nairobi location)
-- [x] **FAQPage schema** - Home & Pricing pages
-- [x] **BreadcrumbList schema** - Home & Pricing pages
-- [ ] **Service schema** - For each package (Launch Lite, Launch, Sell, Scale)
-- [ ] **Product schema** - Alternative for packages with offers
+- [x] **FAQPage schema** - Homepage
+- [x] **BreadcrumbList schema** - Homepage
 - [ ] **Article schema** - For future blog posts
 - [ ] **AggregateRating schema** - When you have client reviews
 
@@ -32,9 +30,9 @@ The SEO component injects these schemas client-side. For maximum SEO benefit, th
 | `/services/ecommerce` | "ecommerce website Kenya", "M-Pesa integration" | Service + Product | 📋 Planned |
 | `/services/web-apps` | "custom web app Kenya", "web application development Nairobi" | Service | 📋 Planned |
 | `/portfolio` | "web developer portfolio Nairobi", "website examples Kenya" | ItemList + CreativeWork | 📋 Planned |
-| `/blog` | "how to choose web developer Kenya", "website cost Kenya" | BlogPosting | 📋 Planned |
+| `/blog` | "how to choose web developer Kenya", "M-Pesa integration guide" | BlogPosting | 📋 Planned |
 | `/contact` | "contact web developer Nairobi" | ContactPage + LocalBusiness | 📋 Planned |
-| `/faq` | "website pricing Kenya FAQ" | FAQPage | 📋 Planned |
+| `/faq` | "website design Kenya FAQ" | FAQPage | 📋 Planned |
 
 ### Phase 4: Local SEO (Critical for Kenya)
 
@@ -46,7 +44,7 @@ The SEO component injects these schemas client-side. For maximum SEO benefit, th
   - Kenya Business Directory (yellowpageskenya.com)
   - Biashara.co.ke
   - Pigiame.co.ke business listings
-- [ ] **Local Keywords** - Already present in content ("Nairobi", "Kenya", "KSh")
+- [ ] **Local Keywords** - Already present in content ("Nairobi", "Kenya")
 - [ ] **Reviews** - Request reviews from past clients on Google Business Profile
 - [ ] **Local Directories** - Submit to Kenyan business directories
 
@@ -67,16 +65,10 @@ The SEO component injects these schemas client-side. For maximum SEO benefit, th
 - Add: Client testimonials with review schema
 - Add: Trust signals (client logos, case study metrics)
 
-### Pricing (`/pricing`)
-- Current: Excellent comparison table with proper semantics
-- Add: FAQ schema (✅ done)
-- Add: Service/Product schema for each package
-- Consider: Adding "Starting from" price in schema
-
 ### Missing High-Value Pages
-1. **Service detail pages** - Each package deserves its own page for long-tail keywords
+1. **Service detail pages** - Give each core service its own page for long-tail keywords
 2. **Case studies/Portfolio** - Real client work replaces concept projects
-3. **Blog/Resources** - "How much does a website cost in Kenya?", "M-Pesa integration guide"
+3. **Blog/Resources** - "How to choose a web developer in Kenya", "M-Pesa integration guide"
 4. **Contact page** - With embedded Google Map + local schema
 
 ## 🛠 Technical Debt
@@ -106,7 +98,6 @@ Current implementation uses client-side JavaScript to update meta tags. For opti
 | web design services Nairobi | — | Top 20 | Services (new) |
 | ecommerce website Kenya | — | Top 20 | Ecommerce (new) |
 | M-Pesa integration website | — | Top 10 | Ecommerce (new) |
-| website cost Kenya | — | Top 10 | Pricing / Blog |
 | freelance web developer Kenya | — | Top 10 | Home |
 | small business website Kenya | — | Top 20 | Home |
 

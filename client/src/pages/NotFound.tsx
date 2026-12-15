@@ -33,7 +33,7 @@ export default function NotFound() {
               id="site-search"
               type="search"
               name="q"
-              placeholder="Search websites, pricing, services..."
+              placeholder="Search work, services, contact..."
               autoFocus
             />
             <button type="submit" className="search-submit" aria-label="Search">

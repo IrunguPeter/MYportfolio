@@ -7,7 +7,6 @@ const SITEMAP_PATH = path.join(OUTPUT_DIR, 'sitemap.xml');
 
 const routes = [
   { url: '/', changefreq: 'weekly', priority: 1.0 },
-  { url: '/pricing', changefreq: 'monthly', priority: 0.8 },
   // Add new pages here as they're created
   // { url: '/services/web-design', changefreq: 'monthly', priority: 0.7 },
   // { url: '/services/ecommerce', changefreq: 'monthly', priority: 0.7 },

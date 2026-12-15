@@ -8,22 +8,16 @@ import { ThemeProvider } from "./contexts/ThemeContext";
 import { Spinner } from "@/components/ui/spinner";
 import Home from "./pages/Home";
 import NotFound from "./pages/NotFound";
-import Pricing from "./pages/Pricing";
 import { pageVariants, pageTransition } from "./lib/motion";
 
 const SITE_URL = "https://www.devstudio.co.ke";
 
 function RouteSeo({ location }: { location: string }) {
   useEffect(() => {
-    const isPricing = location === "/pricing";
-    const isPublic = location === "/" || isPricing;
-    const title = isPricing
-      ? "Website Packages & Pricing in Kenya — DevStudio"
-      : "DevStudio — Websites that get you discovered, trusted & paid.";
-    const description = isPricing
-      ? "Explore DevStudio website packages for Kenyan freelancers, creators, and small businesses. Launch Lite from KSh 18,000, with stores and custom builds available."
-      : "DevStudio builds fast, clear websites and online stores for Kenyan freelancers and small businesses. Fixed KSh pricing from 18,000. Live in 7–14 days.";
-    const canonicalPath = isPricing ? "/pricing" : "/";
+    const isHome = location === "/";
+    const title = "DevStudio — Websites that get you discovered, trusted & paid.";
+    const description = "DevStudio designs and builds mobile-first websites and online stores for Kenyan freelancers and small businesses. Clear strategy, thoughtful design, and a fast path from brief to launch.";
+    const canonicalPath = isHome ? "/" : location;
     const canonicalUrl = `${SITE_URL}${canonicalPath}`;
 
     document.title = title;
@@ -39,7 +33,7 @@ function RouteSeo({ location }: { location: string }) {
     };
 
     setMeta('meta[name="description"]', "name", description);
-    setMeta('meta[name="robots"]', "name", isPublic ? "index, follow, max-image-preview:large" : "noindex, nofollow");
+    setMeta('meta[name="robots"]', "name", isHome ? "index, follow, max-image-preview:large" : "noindex, nofollow");
     setMeta('meta[property="og:title"]', "property", title);
     setMeta('meta[property="og:description"]', "property", description);
     setMeta('meta[property="og:url"]', "property", canonicalUrl);
@@ -78,7 +72,6 @@ function AnimatedRoutes() {
           <ErrorBoundary>
             <Switch>
               <Route path="/" component={Home} />
-              <Route path="/pricing" component={Pricing} />
               <Route path="/admin">
                 <Suspense
                   fallback={

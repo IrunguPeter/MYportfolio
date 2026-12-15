@@ -6,7 +6,7 @@
 export const SITE_URL = 'https://www.devstudio.co.ke';
 export const SITE_NAME = 'DevStudio';
 export const DEFAULT_TITLE = 'DevStudio — Websites that get you discovered, trusted & paid.';
-export const DEFAULT_DESCRIPTION = 'DevStudio builds fast, clear websites and online stores for Kenyan freelancers and small businesses. Fixed KSh pricing from 18,000. Live in 7–14 days. Chat on WhatsApp.';
+export const DEFAULT_DESCRIPTION = 'DevStudio designs and builds mobile-first websites and online stores for Kenyan freelancers and small businesses. Clear strategy, thoughtful design, and a fast path from brief to launch.';
 
 export const ORGANIZATION = {
   name: 'DevStudio',
@@ -29,7 +29,6 @@ export const ORGANIZATION = {
     addressLocality: 'Nairobi',
     addressCountry: 'KE',
   },
-  priceRange: 'KSh 18,000 - KSh 100,000+',
 } as const;
 
 /**
@@ -92,7 +91,6 @@ export function organizationSchema() {
     sameAs: ORGANIZATION.sameAs,
     contactPoint: ORGANIZATION.contactPoint,
     address: ORGANIZATION.address,
-    priceRange: ORGANIZATION.priceRange,
   };
 }
 
@@ -130,8 +128,6 @@ export function localBusinessSchema() {
       latitude: -1.2921,
       longitude: 36.8219,
     },
-    priceRange: 'KSh 18,000 - KSh 100,000+',
-    currenciesAccepted: 'KES',
     paymentAccepted: 'Cash, M-Pesa, Bank Transfer',
     openingHoursSpecification: [
       {
@@ -143,50 +139,6 @@ export function localBusinessSchema() {
     ],
     areaServed: 'KE',
     serviceType: 'Web design, Web development, E-commerce, Custom web applications',
-  };
-}
-
-/**
- * Service schema for each package
- */
-export interface ServiceData {
-  name: string;
-  description: string;
-  price: string;
-  currency: string;
-  url: string;
-  features: string[];
-  category: 'WebDesign' | 'ECommerce' | 'CustomDevelopment';
-}
-
-export function serviceSchema(service: ServiceData) {
-  return {
-    '@context': 'https://schema.org',
-    '@type': 'Service',
-    name: service.name,
-    description: service.description,
-    provider: {
-      '@type': 'Organization',
-      name: ORGANIZATION.name,
-      url: ORGANIZATION.url,
-    },
-    offers: {
-      '@type': 'Offer',
-      name: service.name,
-      description: service.description,
-      price: service.price.replace(/[^0-9]/g, ''),
-      priceCurrency: service.currency,
-      availability: 'https://schema.org/InStock',
-      url: service.url,
-      category: service.category,
-    },
-    serviceType: service.category,
-    areaServed: 'KE',
-    availableChannel: {
-      '@type': 'ServiceChannel',
-      serviceUrl: service.url,
-      availableLanguage: ['English', 'Swahili'],
-    },
   };
 }
 
@@ -231,45 +183,6 @@ export function breadcrumbSchema(items: BreadcrumbItem[]) {
       name: item.name,
       item: item.url.startsWith('http') ? item.url : getCanonicalUrl(item.url),
     })),
-  };
-}
-
-/**
- * Product schema for packages (alternative to Service)
- */
-export function productSchema(data: {
-  name: string;
-  description: string;
-  price: string;
-  currency: string;
-  url: string;
-  brand: string;
-  category: string;
-  features: string[];
-}) {
-  return {
-    '@context': 'https://schema.org',
-    '@type': 'Product',
-    name: data.name,
-    description: data.description,
-    brand: {
-      '@type': 'Brand',
-      name: data.brand,
-    },
-    category: data.category,
-    offers: {
-      '@type': 'Offer',
-      name: data.name,
-      description: data.description,
-      price: data.price.replace(/[^0-9]/g, ''),
-      priceCurrency: data.currency,
-      availability: 'https://schema.org/InStock',
-      url: data.url,
-      seller: {
-        '@type': 'Organization',
-        name: ORGANIZATION.name,
-      },
-    },
   };
 }
 
@@ -348,14 +261,7 @@ export function combineSchemas(...schemas: object[]): object[] {
 export const PAGE_SEO = {
   home: generateMetaTags({
     title: 'DevStudio — Websites that get you discovered, trusted & paid.',
-    description: 'DevStudio builds fast, clear websites and online stores for Kenyan freelancers and small businesses. Fixed KSh pricing from 18,000. Live in 7–14 days. Chat on WhatsApp.',
-  }),
-  pricing: generateMetaTags({
-    canonical: getCanonicalUrl('/pricing'),
-    title: 'Pricing — DevStudio',
-    description: 'Straightforward website packages priced in KSh. Launch Lite from KSh 18,000, Launch from KSh 25,000, Sell from KSh 70,000, Scale from KSh 100,000. Fixed quotes, no surprise extras.',
-    ogTitle: 'Pricing — DevStudio',
-    ogDescription: 'Clear website packages for Kenyan businesses. Compare features and choose your starting point.',
+    description: DEFAULT_DESCRIPTION,
   }),
   admin: generateMetaTags({
     canonical: getCanonicalUrl('/admin'),
@@ -390,35 +296,5 @@ export const HOME_FAQS: FAQItem[] = [
   {
     question: 'How long does a typical project take?',
     answer: 'Most projects take 10–14 days, depending on scope and feedback.',
-  },
-];
-
-/**
- * Pricing FAQ data for schema
- */
-export const PRICING_FAQS: FAQItem[] = [
-  {
-    question: 'How long does a website take?',
-    answer: 'Most Launch websites are ready in 7–14 days. Stores and custom builds get a clear timeline after a short discovery chat.',
-  },
-  {
-    question: 'How much do I need to start?',
-    answer: 'Launch Lite starts from KSh 18,000, Launch from KSh 25,000, Sell from KSh 70,000, and Scale from KSh 100,000. We confirm scope, price, and deposit before work begins — no surprise extras.',
-  },
-  {
-    question: 'What\'s the difference between Lite and Launch?',
-    answer: 'Lite is one sharp page — best if you need to look credible and take WhatsApp enquiries fast. Launch gives you up to 5 pages and more room to tell the full story. Upgrade from Lite to Launch within 60 days and we\'ll credit what you paid.',
-  },
-  {
-    question: 'Do I need content and photos ready?',
-    answer: 'Helpful, but not required. Bring what you have. We can structure pages, write clear copy, and use strong placeholders until your assets are ready.',
-  },
-  {
-    question: 'Can you set up M-Pesa?',
-    answer: 'Yes. M-Pesa checkout is part of the Sell package and can be quoted into a Launch project where it makes sense.',
-  },
-  {
-    question: 'Do you work outside Kenya?',
-    answer: 'Yes. We\'re Nairobi-based and work with clients anywhere. Pricing is available in KSh or USD.',
   },
 ];

@@ -14,7 +14,6 @@ const navLinks = [
   { label: "Services", href: "/#offers" },
   { label: "Process", href: "/#process" },
   { label: "About", href: "/#studio" },
-  { label: "Pricing", href: "/pricing" },
 ];
 
 export function ShopMark({ className = "" }: { className?: string }) {
@@ -27,7 +26,7 @@ export function ShopMark({ className = "" }: { className?: string }) {
   );
 }
 
-export function SiteHeader({ current }: { current?: "home" | "pricing" }) {
+export function SiteHeader() {
   const [open, setOpen] = useState(false);
 
   return (
@@ -75,14 +74,12 @@ export function SiteHeader({ current }: { current?: "home" | "pricing" }) {
 
           <nav className="hidden items-center gap-7 lg:flex" aria-label="Main navigation">
             {navLinks.map((link) => {
-              const active = current === "pricing" && link.href === "/pricing";
               return (
                 <motion.a
                   key={link.href}
                   href={link.href}
                   variants={navLink}
-                  aria-current={active ? "page" : undefined}
-                  className={`nav-link py-3 ${active ? "text-marigold" : ""}`}
+                  className="nav-link py-3"
                 >
                   {link.label}
                 </motion.a>
@@ -172,8 +169,8 @@ export function SiteFooter() {
             <span className="text-marigold">We’re open.</span>
           </p>
           <p className="mt-5 max-w-[380px] text-sm leading-6 text-cream/65">
-            Fast, clear websites for Kenyan freelancers, shops, and small teams. Priced in KSh, built for a
-            phone, and handed over ready to use.
+            Fast, clear websites for Kenyan freelancers, shops, and small teams. Built for a phone and handed
+            over ready to use.
           </p>
           <a
             href={WHATSAPP_URL}
@@ -193,7 +190,6 @@ export function SiteFooter() {
               { label: "On the shelf", href: "/#offers" },
               { label: "How it’s made", href: "/#process" },
               { label: "The studio", href: "/#studio" },
-              { label: "Rate card", href: "/pricing" },
               { label: "Open a job card", href: "/#contact" },
             ].map((link) => (
               <li key={link.href}>
@@ -239,7 +235,7 @@ export function SiteFooter() {
       <div className="border-t border-cream/12">
         <div className="container flex flex-col gap-2 py-5 font-mono text-[9px] uppercase tracking-[0.16em] text-cream/45 sm:flex-row sm:items-center sm:justify-between">
           <p>© {new Date().getFullYear()} DevStudio</p>
-          <p className="text-cream/60">Built in Nairobi · Priced in KSh · Concept work labelled</p>
+          <p className="text-cream/60">Built in Nairobi · Concept work labelled</p>
         </div>
       </div>
     </footer>

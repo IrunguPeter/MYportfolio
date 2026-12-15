@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { useLocation } from 'wouter';
-import { PAGE_SEO, combineSchemas, organizationSchema, webSiteSchema, localBusinessSchema, faqSchema, breadcrumbSchema, serviceSchema, type FAQItem } from '../lib/seo';
+import { PAGE_SEO, combineSchemas, organizationSchema, webSiteSchema, localBusinessSchema, faqSchema, breadcrumbSchema, type FAQItem } from '../lib/seo';
 
 interface SEOProps {
   /** Page key from PAGE_SEO config, or provide custom meta */
@@ -13,16 +13,6 @@ interface SEOProps {
   faqs?: FAQItem[];
   /** Breadcrumb items */
   breadcrumbs?: Array<{ name: string; url: string }>;
-  /** Service data for Service schema */
-  service?: {
-    name: string;
-    description: string;
-    price: string;
-    currency: string;
-    url: string;
-    features: string[];
-    category: 'WebDesign' | 'ECommerce' | 'CustomDevelopment';
-  };
 }
 
 /**
@@ -35,7 +25,6 @@ export function SEO({
   schemas = [],
   faqs,
   breadcrumbs,
-  service,
 }: SEOProps) {
   const [, navigate] = useLocation();
   const config = PAGE_SEO[page] || PAGE_SEO.home;
@@ -110,11 +99,6 @@ export function SEO({
       allSchemas.push(breadcrumbSchema(breadcrumbs));
     }
 
-    // Add service schema if service provided
-    if (service) {
-      allSchemas.push(serviceSchema(service));
-    }
-
     // Remove existing JSON-LD scripts we added
     document.querySelectorAll('script[data-seo="json-ld"]').forEach(s => s.remove());
 
@@ -126,7 +110,7 @@ export function SEO({
       script.textContent = JSON.stringify(allSchemas.length === 1 ? allSchemas[0] : allSchemas, null, 2);
       document.head.appendChild(script);
     }
-  }, [page, schemas, faqs, breadcrumbs, service]);
+  }, [page, schemas, faqs, breadcrumbs]);
 
   // This component doesn't render anything visible
   return null;

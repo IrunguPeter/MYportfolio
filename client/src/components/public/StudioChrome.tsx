@@ -11,7 +11,7 @@ const sectionLinks = [
   { label: "About", id: "about" },
 ];
 
-export function StudioHeader({ current }: { current?: "home" | "pricing" }) {
+export function StudioHeader({ current }: { current?: "home" }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const sectionPrefix = current === "home" ? "#" : "/#";
 
@@ -28,13 +28,6 @@ export function StudioHeader({ current }: { current?: "home" | "pricing" }) {
               {item.label}
             </a>
           ))}
-          <a
-            href="/pricing"
-            aria-current={current === "pricing" ? "page" : undefined}
-            onClick={() => setMenuOpen(false)}
-          >
-            Pricing
-          </a>
           <a className="nav-cta" href={phoneHref} onClick={() => setMenuOpen(false)}>
             Call Peter <Phone size={16} />
           </a>
